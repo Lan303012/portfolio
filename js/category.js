@@ -2,42 +2,61 @@
    Category Page Script
    File: js/category.js
    Purpose:
-   Read the selected tag from URL and display matching projects.
-   Example:
+   Read the selected category or tag from URL and display
+   matching projects.
+   Examples:
+   category.html?category=all
+   category.html?category=Game%20Development
    category.html?tag=Unity
-   category.html?tag=Flutter
-   category.html?tag=all
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
     renderCategoryPage();
 });
 
-/* ---------- Get tag from URL ---------- */
-function getSelectedTagFromUrl() {
+/* ---------- Get selected filter from URL ---------- */
+function getSelectedFilterFromUrl() {
     const params = new URLSearchParams(window.location.search);
-    const tag = params.get("tag");
+    const selectedCategory = params.get("category");
+    const selectedTag = params.get("tag");
 
-    if (!tag) {
-        return "all";
+    if (selectedTag) {
+        return {
+            type: "tag",
+            value: selectedTag
+        };
     }
 
-    return tag;
+    if (selectedCategory) {
+        return {
+            type: "category",
+            value: selectedCategory
+        };
+    }
+
+    return {
+        type: "category",
+        value: "all"
+    };
 }
 
 /* ---------- Format category title ---------- */
-function formatCategoryTitle(tag) {
-    if (!tag || tag.toLowerCase() === "all") {
+function formatCategoryTitle(filter) {
+    if (!filter.value || normalizeText(filter.value) === "all") {
         return "All Projects";
     }
 
-    return tag + " Projects";
+    if (filter.type === "tag") {
+        return filter.value + " Projects";
+    }
+
+    return filter.value;
 }
 
 /* ---------- Create project tag HTML ---------- */
 function createCategoryProjectTags(tags) {
-    return tags.map(function (tag) {
-        return `<span class="project-tag">${tag}</span>`;
+    return (tags || []).map(function (tag) {
+        return `<a href="category.html?tag=${encodeUrlValue(tag)}" class="project-tag">${tag}</a>`;
     }).join("");
 }
 
@@ -73,7 +92,7 @@ function createCategoryProjectCard(project) {
 
 /* ---------- Render category page ---------- */
 function renderCategoryPage() {
-    const selectedTag = getSelectedTagFromUrl();
+    const selectedFilter = getSelectedFilterFromUrl();
 
     const titleElement = document.getElementById("category-title");
     const descriptionElement = document.getElementById("category-description");
@@ -83,14 +102,18 @@ function renderCategoryPage() {
         return;
     }
 
-    const filteredProjects = getProjectsByTag(selectedTag);
+    const filteredProjects = selectedFilter.type === "tag"
+        ? getProjectsByTag(selectedFilter.value)
+        : getProjectsByCategory(selectedFilter.value);
 
-    titleElement.textContent = formatCategoryTitle(selectedTag);
+    titleElement.textContent = formatCategoryTitle(selectedFilter);
 
-    if (selectedTag.toLowerCase() === "all") {
+    if (normalizeText(selectedFilter.value) === "all") {
         descriptionElement.textContent = `Showing all ${filteredProjects.length} project(s), arranged by latest date.`;
+    } else if (selectedFilter.type === "tag") {
+        descriptionElement.textContent = `Showing ${filteredProjects.length} project(s) using the ${selectedFilter.value} tag.`;
     } else {
-        descriptionElement.textContent = `Showing ${filteredProjects.length} project(s) related to ${selectedTag}.`;
+        descriptionElement.textContent = `Showing ${filteredProjects.length} project(s) under the ${selectedFilter.value} category.`;
     }
 
     if (filteredProjects.length === 0) {
@@ -98,9 +121,9 @@ function renderCategoryPage() {
             <div class="card">
                 <h3>No projects found</h3>
                 <p class="section-description">
-                    There are currently no projects under this category.
+                    There are currently no projects under this selection.
                 </p>
-                <a href="category.html?tag=all" class="btn btn-primary">
+                <a href="category.html?category=all" class="btn btn-primary">
                     View All Projects
                 </a>
             </div>

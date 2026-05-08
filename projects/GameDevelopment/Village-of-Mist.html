@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Game Development | My Portfolio</title>
+
+    <link rel="stylesheet" href="../../css/theme.css">
+</head>
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- Project Header -->
+        <section class="project-detail-header">
+            <div class="container">
+                <h1 class="project-detail-title" id="project-detail-title">Educational Game Development</h1>
+
+                <p class="project-detail-meta" id="project-detail-meta">
+                    February 2025
+                </p>
+
+                <div class="tag-list" id="project-detail-tags">
+                    <!-- Tags will be generated from ../../js/projects-data.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Detail Content -->
+        <section class="detail-content">
+            <div class="container">
+
+                <!-- Overview -->
+                <div class="detail-section">
+                    <h2>Project Overview</h2>
+                    <p>
+                        This is my final year project at university. The project is a 2D educational game developed using Unity,
+                        with air pollution as the main theme. Players can explore a village environment and play four different mini-games.
+                    </p>
+                </div>
+
+                <!-- Technical Implementation -->
+                <div class="detail-section">
+                    <h2>Technical Implementation</h2>
+                    <p class="section-lead">
+                        This project was built in Unity with several core systems for interface control, scene building, player interaction, animation, audio, and story presentation.
+                    </p>
+
+                    <ul class="tech-list">
+                        <li>
+                            <strong>Unity UI</strong>
+                            <span>I used UI panels, Text, buttons, and other interface elements to build the menu, dialogue, mini-game, and result screens.</span>
+                        </li>
+                        <li>
+                            <strong>Tilemap</strong>
+                            <span>I used Tilemap to build the village scene and arrange the environment in a more organised way.</span>
+                        </li>
+                        <li>
+                            <strong>Particle System</strong>
+                            <span>I used Particle System to create simple smoke effects for the air pollution theme.</span>
+                        </li>
+                        <li>
+                            <strong>Collider2D</strong>
+                            <span>I used Collider2D for character collision and interaction detection, such as the range for talking to NPCs.</span>
+                        </li>
+                        <li>
+                            <strong>Animator</strong>
+                            <span>I used Animator to create basic animations, including player walking animations, button hover animations, and exit animations.</span>
+                        </li>
+                        <li>
+                            <strong>Input System</strong>
+                            <span>I used the Input System to set the keyboard controls for player movement and interaction.</span>
+                        </li>
+                        <li>
+                            <strong>Audio Mixer</strong>
+                            <span>I used Audio Mixer Controller to control the whole game volume. The audio was separated into Master, Sound Effects, and Background Music.</span>
+                        </li>
+                        <li>
+                            <strong>Audio Random Container</strong>
+                            <span>I used Audio Random Container for footstep sounds, so different ground materials can have different sounds and each step can sound slightly different.</span>
+                        </li>
+                        <li>
+                            <strong>Timeline</strong>
+                            <span>I used Timeline to create cutscenes, control player movement, and trigger dialogue during story scenes.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Main Features -->
+                <div class="detail-section">
+                    <h2>Main Features</h2>
+                    <p class="section-lead">
+                        Players learn about air pollution through the story and play four mini-games as the story progresses. Each mini-game has three difficulties: Easy, Normal, and Hard. Players need to complete the mini-games to unlock the following story content.
+                    </p>
+
+                    <div class="feature-flow">
+                        <div class="feature-flow-item">
+                            <h3>Story progression</h3>
+                            <p>The story continues after each mini-game. The player's result affects whether the story follows a good or bad path.</p>
+                        </div>
+                        <div class="feature-flow-item">
+                            <h3>Score and feedback</h3>
+                            <p>Each mini-game records the score, mistakes, time used, and other feedback based on its own gameplay rules.</p>
+                        </div>
+                        <div class="feature-flow-item">
+                            <h3>Final ending</h3>
+                            <p>At the end of the game, the scores from the four mini-games are used to calculate an average score and trigger the good or bad ending.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="detail-subtitle">Mini-game gameplay</h3>
+                    <div class="mini-game-overview">
+                        <div class="mini-game-item">
+                            <span class="mini-game-number">01</span>
+                            <div>
+                                <h4>Mask Distribution</h4>
+                                <p>Players need to choose the correct mask for different air pollution situations within a time limit. Choosing the wrong mask is recorded as a mistake and reduces the score.</p>
+                            </div>
+                        </div>
+                        <div class="mini-game-item">
+                            <span class="mini-game-number">02</span>
+                            <div>
+                                <h4>Energy-Saving</h4>
+                                <p>Players need to make sure the lights are turned off in houses that are not being used at night. Turning off the light in an occupied house is counted as a mistake.</p>
+                            </div>
+                        </div>
+                        <div class="mini-game-item">
+                            <span class="mini-game-number">03</span>
+                            <div>
+                                <h4>Indoor Clean-Up</h4>
+                                <p>Players need to find items that can cause indoor air pollution in three different rooms. Clicking normal items is counted as a mistake and reduces the score.</p>
+                            </div>
+                        </div>
+                        <div class="mini-game-item">
+                            <span class="mini-game-number">04</span>
+                            <div>
+                                <h4>Quiz</h4>
+                                <p>The quiz is used to review the content learned earlier in the game. If the player selects the wrong answer, the score will be reduced.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Screenshots -->
+                <div class="detail-section screenshots-section">
+                    <h2>Screenshots</h2>
+
+                    <div class="screenshot-grid">
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/VillageOfMist/Village.png" alt="Village scene screenshot">
+                            <p class="screenshot-caption">
+                                Screenshot 1: Village Scene.
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/VillageOfMist/Dialog.png" alt="Dialogue interface screenshot">
+                            <p class="screenshot-caption">
+                                Screenshot 2: Dialogue Interface.
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/VillageOfMist/PlayerAnimator.png" alt="Player animator screenshot">
+                            <p class="screenshot-caption">
+                                Screenshot 3: Player Animator.
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/VillageOfMist/InputSystem.png" alt="Input system screenshot">
+                            <p class="screenshot-caption">
+                                Screenshot 4: Input System.
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/VillageOfMist/AudioMixer.png" alt="Audio mixer screenshot">
+                            <p class="screenshot-caption">
+                                Screenshot 5: Audio Mixer.
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/VillageOfMist/AudioRandomContainer.png" alt="Audio random container screenshot">
+                            <p class="screenshot-caption">
+                                Screenshot 6: Audio Random Container.
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/VillageOfMist/Timeline.png" alt="Timeline screenshot">
+                            <p class="screenshot-caption">
+                                Screenshot 7: Example of Timeline.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div class="detail-section">
+                    <h2>Project Links</h2>
+
+                    <div class="hero-buttons">
+                        <a href="https://lan303012.github.io/VillageOfMistWeb/" class="btn btn-outline">Play Online (Remember to use fullscreen)</a>
+                        <a href="../../category.html?category=all" class="btn btn-outline">Back to All Projects</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Tee Wei Ning. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/projects-data.js"></script>
+    <script src="../../js/navbar.js"></script>
+    <script src="../../js/project-detail.js"></script>
+</body>
+</html>

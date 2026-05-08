@@ -15,17 +15,14 @@
         <!-- Project Header -->
         <section class="project-detail-header">
             <div class="container">
-                <h1 class="project-detail-title">Sample Unity Game Project</h1>
+                <h1 class="project-detail-title" id="project-detail-title">Sample Unity Game Project</h1>
 
-                <p class="project-detail-meta">
-                    May 2026 | Unity | C# | Game Development
+                <p class="project-detail-meta" id="project-detail-meta">
+                    May 2026
                 </p>
 
-                <div class="tag-list">
-                    <span class="tag">Unity</span>
-                    <span class="tag">C#</span>
-                    <span class="tag">Game Development</span>
-                    <span class="tag">Student Project</span>
+                <div class="tag-list" id="project-detail-tags">
+                    <!-- Tags will be generated from ../js/projects-data.js -->
                 </div>
             </div>
         </section>
@@ -54,12 +51,8 @@
                 <div class="detail-section">
                     <h2>Technologies Used</h2>
 
-                    <div class="tag-list">
-                        <span class="tag">Unity</span>
-                        <span class="tag">C#</span>
-                        <span class="tag">UI System</span>
-                        <span class="tag">Scene Management</span>
-                        <span class="tag">Game Logic</span>
+                    <div class="tag-list" id="project-technology-tags">
+                        <!-- Technologies will be generated from ../js/projects-data.js -->
                     </div>
                 </div>
 
@@ -134,7 +127,7 @@
                     <div class="hero-buttons">
                         <a href="#" class="btn btn-primary">GitHub Repository</a>
                         <a href="#" class="btn btn-outline">Live Demo</a>
-                        <a href="../category.html?tag=all" class="btn btn-outline">Back to All Projects</a>
+                        <a href="../category.html?category=all" class="btn btn-outline">Back to All Projects</a>
                     </div>
                 </div>
 
@@ -149,5 +142,7 @@
     </footer>
 
     <script src="../js/navbar.js"></script>
+    <script src="../js/projects-data.js"></script>
+    <script src="../js/project-detail.js"></script>
 </body>
 </html>

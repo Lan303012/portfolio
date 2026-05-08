@@ -5,8 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    const isProjectPage = window.location.pathname.includes("/projects/");
-    const basePath = isProjectPage ? "../" : "";
+    const basePath = getNavbarBasePath();
 
     navbarContainer.innerHTML = `
         <nav class="navbar">
@@ -28,13 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         </span>
 
                         <div class="dropdown-menu" id="dropdown-menu">
-                            <a href="${basePath}category.html?tag=all">All Projects</a>
-                            <a href="${basePath}category.html?tag=Unity">Unity</a>
-                            <a href="${basePath}category.html?tag=Flutter">Flutter</a>
-                            <a href="${basePath}category.html?tag=Web">Web</a>
-                            <a href="${basePath}category.html?tag=UWP">UWP / .NET</a>
-                            <a href="${basePath}category.html?tag=Big Data">Big Data</a>
-                            <a href="${basePath}category.html?tag=Mobile App">Mobile App</a>
+                            ${createProjectDropdownLinks(basePath)}
                         </div>
                     </li>
 
@@ -52,6 +45,38 @@ document.addEventListener("DOMContentLoaded", function () {
 
     setupMobileMenu();
 });
+
+function getNavbarBasePath() {
+    const pathParts = window.location.pathname.replace(/\\/g, "/").split("/").filter(Boolean);
+    const projectsIndex = pathParts.indexOf("projects");
+
+    if (projectsIndex === -1) {
+        return "";
+    }
+
+    const levelsFromProjectPageToRoot = pathParts.length - projectsIndex - 1;
+    return "../".repeat(levelsFromProjectPageToRoot);
+}
+
+function createProjectDropdownLinks(basePath) {
+    let links = `<a href="${basePath}category.html?category=all">All Projects</a>`;
+
+    if (typeof getAllCategories !== "function") {
+        return links;
+    }
+
+    const categories = getAllCategories();
+
+    if (categories.length === 0) {
+        return links;
+    }
+
+    links += categories.map(function (category) {
+        return `<a href="${basePath}category.html?category=${encodeUrlValue(category)}">${category}</a>`;
+    }).join("");
+
+    return links;
+}
 
 function setupMobileMenu() {
     const menuToggle = document.getElementById("menu-toggle");

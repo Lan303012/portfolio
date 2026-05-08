@@ -3,81 +3,38 @@
    File: js/projects-data.js
    Purpose:
    Store all project summary information in one place.
-   Home page and category page will use this data to generate
-   project cards automatically.
+   Home page, navbar, skill section, category page, and
+   project detail pages will read from this file.
 ========================================================= */
 
 const projects = [
     {
         id: 1,
-        title: "Sample Unity Game Project",
-        slug: "sample-unity-game-project",
-        date: "2026-05",
-        year: 2026,
-        month: "May",
-        tags: ["Unity", "C#", "Game Development"],
-        image: "assets/screenshots/sample1.png",
-        summary: "This is a sample Unity game project. The real project summary will be added later.",
-        detailPage: "projects/sample-project-1.html",
-        featured: true
-    },
-    {
-        id: 2,
-        title: "Sample Flutter Mobile App",
-        slug: "sample-flutter-mobile-app",
-        date: "2026-03",
-        year: 2026,
-        month: "March",
-        tags: ["Flutter", "Dart", "Mobile App", "SQLite"],
-        image: "assets/screenshots/sample2.png",
-        summary: "This is a sample Flutter mobile application. The real project summary will be added later.",
-        detailPage: "projects/sample-project-2.html",
-        featured: true
-    },
-    {
-        id: 3,
-        title: "Sample Web Portfolio System",
-        slug: "sample-web-portfolio-system",
-        date: "2026-01",
-        year: 2026,
-        month: "January",
-        tags: ["Web", "HTML", "CSS", "JavaScript"],
-        image: "assets/screenshots/sample3.png",
-        summary: "This is a sample web-based project. The real project summary will be added later.",
-        detailPage: "projects/sample-project-3.html",
-        featured: true
-    },
-    {
-        id: 4,
-        title: "Sample Food Ordering System",
-        slug: "sample-food-ordering-system",
-        date: "2025-05",
+        title: "Educational Game Development",
+        slug: "village-of-mist",
+        date: "2025-02",
         year: 2025,
-        month: "May",
-        tags: ["UWP", "C#", "ASP.NET Core", "Web API"],
-        image: "assets/screenshots/sample4.png",
-        summary: "This is a sample food ordering system project. The real project summary will be added later.",
-        detailPage: "projects/sample-project-4.html",
-        featured: false
+        month: "February",
+        category: "Game Development",
+        tags: ["Unity", "C#", "2D Game"],
+        image: "assets/screenshots/VillageOfMist/Village.png",
+        summary: "This is my final year project at university. The project is a 2D educational game developed using Unity, with air pollution as the main theme. Players can explore a village environment and play four different mini-games.",
+        detailPage: "projects/GameDevelopment/Village-of-Mist.html",
+        featured: true
     },
-    {
-        id: 5,
-        title: "Sample Big Data Assignment",
-        slug: "sample-big-data-assignment",
-        date: "2025-04",
-        year: 2025,
-        month: "April",
-        tags: ["Big Data", "Python", "PySpark", "Google Colab"],
-        image: "assets/screenshots/sample5.png",
-        summary: "This is a sample big data analytics project. The real project summary will be added later.",
-        detailPage: "projects/sample-project-5.html",
-        featured: false
-    }
 ];
 
 /* =========================================================
    Helper Functions
 ========================================================= */
+
+function normalizeText(value) {
+    return String(value || "").trim().toLowerCase();
+}
+
+function encodeUrlValue(value) {
+    return encodeURIComponent(String(value || "").trim());
+}
 
 /* Sort projects by latest date first */
 function getProjectsSortedByDate() {
@@ -93,15 +50,87 @@ function getFeaturedProjects() {
     });
 }
 
-/* Get projects by tag */
-function getProjectsByTag(tag) {
-    if (!tag || tag.toLowerCase() === "all") {
+/* Get a project using the current project detail page path */
+function getProjectByDetailPath(pathname) {
+    const cleanPath = String(pathname || "").replace(/\\/g, "/");
+
+    return projects.find(function (project) {
+        return cleanPath.endsWith(project.detailPage);
+    });
+}
+
+/* Get all unique categories from project data */
+function getAllCategories() {
+    const categoryMap = {};
+
+    projects.forEach(function (project) {
+        const category = String(project.category || "").trim();
+
+        if (category) {
+            categoryMap[normalizeText(category)] = category;
+        }
+    });
+
+    return Object.values(categoryMap).sort(function (a, b) {
+        return a.localeCompare(b);
+    });
+}
+
+/* Get all unique tags with project usage count */
+function getAllTagsWithCounts() {
+    const tagMap = {};
+
+    projects.forEach(function (project) {
+        const uniqueTagsInProject = [];
+
+        (project.tags || []).forEach(function (tag) {
+            const cleanTag = String(tag || "").trim();
+            const key = normalizeText(cleanTag);
+
+            if (cleanTag && !uniqueTagsInProject.includes(key)) {
+                uniqueTagsInProject.push(key);
+
+                if (!tagMap[key]) {
+                    tagMap[key] = {
+                        name: cleanTag,
+                        count: 0
+                    };
+                }
+
+                tagMap[key].count += 1;
+            }
+        });
+    });
+
+    return Object.values(tagMap).sort(function (a, b) {
+        if (b.count !== a.count) {
+            return b.count - a.count;
+        }
+
+        return a.name.localeCompare(b.name);
+    });
+}
+
+/* Get projects by category */
+function getProjectsByCategory(category) {
+    if (!category || normalizeText(category) === "all") {
         return getProjectsSortedByDate();
     }
 
     return getProjectsSortedByDate().filter(function (project) {
-        return project.tags.some(function (projectTag) {
-            return projectTag.toLowerCase() === tag.toLowerCase();
+        return normalizeText(project.category) === normalizeText(category);
+    });
+}
+
+/* Get projects by tag */
+function getProjectsByTag(tag) {
+    if (!tag || normalizeText(tag) === "all") {
+        return getProjectsSortedByDate();
+    }
+
+    return getProjectsSortedByDate().filter(function (project) {
+        return (project.tags || []).some(function (projectTag) {
+            return normalizeText(projectTag) === normalizeText(tag);
         });
     });
 }

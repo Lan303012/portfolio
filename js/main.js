@@ -2,19 +2,51 @@
    Home Page Script
    File: js/main.js
    Purpose:
-   Generate featured project cards and project timeline
-   automatically using projects-data.js.
+   Generate skill tags, featured project cards, and project
+   timeline automatically using projects-data.js.
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
+    renderSkillTags();
     renderFeaturedProjects();
     renderProjectTimeline();
 });
 
-/* ---------- Create project tag HTML ---------- */
+/* ---------- Create clickable project tag HTML ---------- */
 function createProjectTags(tags) {
-    return tags.map(function (tag) {
-        return `<span class="project-tag">${tag}</span>`;
+    return (tags || []).map(function (tag) {
+        return `<a href="category.html?tag=${encodeUrlValue(tag)}" class="project-tag">${tag}</a>`;
+    }).join("");
+}
+
+/* ---------- Render skills from project tags ---------- */
+function renderSkillTags() {
+    const skillContainer = document.getElementById("skills-tag-list");
+
+    if (!skillContainer || typeof getAllTagsWithCounts !== "function") {
+        return;
+    }
+
+    const tagsWithCounts = getAllTagsWithCounts();
+
+    if (tagsWithCounts.length === 0) {
+        skillContainer.innerHTML = `
+            <p class="empty-message">
+                No skills or technologies have been added yet. Add project tags in js/projects-data.js to generate this section automatically.
+            </p>
+        `;
+        return;
+    }
+
+    skillContainer.innerHTML = tagsWithCounts.map(function (tagInfo) {
+        const projectLabel = tagInfo.count === 1 ? "project" : "projects";
+
+        return `
+            <a href="category.html?tag=${encodeUrlValue(tagInfo.name)}" class="tag tag-link">
+                ${tagInfo.name}
+                <span class="tag-count">${tagInfo.count} ${projectLabel}</span>
+            </a>
+        `;
     }).join("");
 }
 

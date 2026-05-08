@@ -3,157 +3,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio | Resume</title>
+    <title>Resume | My Portfolio</title>
 
     <link rel="stylesheet" href="css/theme.css">
+
+    <style>
+        .resume-page {
+            min-height: calc(100vh - 150px);
+            display: flex;
+            align-items: center;
+            padding: 96px 0;
+            background:
+                radial-gradient(circle at top left, rgba(37, 99, 235, 0.10), transparent 34%),
+                linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+        }
+
+        .resume-panel {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 56px;
+            align-items: center;
+            width: 100%;
+            padding: 72px;
+            border: 1px solid rgba(148, 163, 184, 0.32);
+            border-radius: 34px;
+            background: rgba(255, 255, 255, 0.82);
+            box-shadow: 0 24px 70px rgba(15, 23, 42, 0.10);
+            overflow: hidden;
+        }
+
+        .resume-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 8px;
+            background: linear-gradient(180deg, #2563eb, #0f172a);
+        }
+
+        .resume-kicker {
+            margin-bottom: 18px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #2563eb;
+        }
+
+        .resume-title {
+            margin: 0;
+            font-size: clamp(3rem, 7vw, 5.8rem);
+            line-height: 0.92;
+            letter-spacing: -0.075em;
+            color: #0f172a;
+        }
+
+        .resume-note {
+            max-width: 520px;
+            margin-top: 26px;
+            color: #475569;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .resume-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 34px;
+        }
+
+        .resume-file-card {
+            position: relative;
+            padding: 34px;
+            border: 1px solid rgba(148, 163, 184, 0.38);
+            border-radius: 28px;
+            background: #ffffff;
+            box-shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
+        }
+
+        .resume-file-card::after {
+            content: "PDF";
+            position: absolute;
+            top: 26px;
+            right: 26px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        .resume-file-icon {
+            width: 72px;
+            height: 92px;
+            margin-bottom: 28px;
+            border: 2px solid #0f172a;
+            border-radius: 10px;
+            position: relative;
+            background: linear-gradient(180deg, #ffffff, #f8fafc);
+        }
+
+        .resume-file-icon::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 26px;
+            height: 26px;
+            border-left: 2px solid #0f172a;
+            border-bottom: 2px solid #0f172a;
+            border-radius: 0 8px 0 8px;
+            background: #e2e8f0;
+        }
+
+        .resume-file-icon::after {
+            content: "";
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            top: 40px;
+            height: 28px;
+            background: repeating-linear-gradient(
+                180deg,
+                #cbd5e1 0,
+                #cbd5e1 2px,
+                transparent 2px,
+                transparent 9px
+            );
+        }
+
+        .resume-file-card h2 {
+            margin: 0 0 10px;
+            font-size: 1.35rem;
+            color: #0f172a;
+        }
+
+        .resume-file-card p {
+            margin: 0;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 850px) {
+            .resume-page {
+                padding: 56px 0;
+            }
+
+            .resume-panel {
+                grid-template-columns: 1fr;
+                gap: 38px;
+                padding: 48px 28px;
+            }
+
+            .resume-actions {
+                flex-direction: column;
+            }
+
+            .resume-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 <body>
 
     <div id="navbar-placeholder"></div>
 
     <main>
-        <!-- Resume Header -->
-        <section class="hero">
-            <div class="container hero-content">
-                <p class="hero-subtitle">Resume</p>
-                <h1 class="hero-title">My Resume</h1>
-                <p class="hero-description">
-                    This page summarises my education, technical skills, project experience,
-                    and contact information.
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="assets/resume.pdf" class="btn btn-primary" download>
-                        Download Resume
-                    </a>
-                    <a href="index.html#contact" class="btn btn-outline">
-                        Contact Me
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Resume Summary -->
-        <section class="section">
+        <section class="resume-page">
             <div class="container">
-                <h2 class="section-title">Profile Summary</h2>
-
-                <div class="card">
-                    <p>
-                        I am an IT student with experience in software development,
-                        game development, mobile app development, and web-based systems.
-                        I have completed several academic and personal projects using
-                        technologies such as Unity, C#, Flutter, HTML, CSS, JavaScript,
-                        SQLite, and ASP.NET Core Web API.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Education -->
-        <section class="section">
-            <div class="container">
-                <h2 class="section-title">Education</h2>
-
-                <div class="card">
-                    <h3>Your University / College Name</h3>
-                    <p class="project-date">Diploma / Degree in Information Technology</p>
-                    <p>
-                        This is a placeholder education description. You can replace this
-                        with your actual university, programme name, year of study, and
-                        academic background later.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Technical Skills -->
-        <section class="section">
-            <div class="container">
-                <h2 class="section-title">Technical Skills</h2>
-                <p class="section-description">
-                    These are the main technologies and tools used in my projects.
-                </p>
-
-                <div class="card">
-                    <h3>Programming Languages</h3>
-                    <div class="tag-list">
-                        <span class="tag">C#</span>
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">Dart</span>
-                        <span class="tag">Python</span>
-                        <span class="tag">HTML</span>
-                        <span class="tag">CSS</span>
+                <div class="resume-panel">
+                    <div class="resume-copy">
+                        <p class="resume-kicker">Resume</p>
+                        <h1 class="resume-title">Download My Resume</h1>
+                        <p class="resume-note">
+                            A PDF copy of my resume is available here for viewing or download.
+                        </p>
+                        <div class="resume-actions">
+                            <a href="assets/resume.pdf" class="btn btn-primary" download>
+                                Download Resume
+                            </a>
+                            <a href="assets/resume.pdf" class="btn btn-outline" target="_blank" rel="noopener">
+                                View PDF
+                            </a>
+                        </div>
                     </div>
 
-                    <br>
-
-                    <h3>Frameworks & Tools</h3>
-                    <div class="tag-list">
-                        <span class="tag">Unity</span>
-                        <span class="tag">Flutter</span>
-                        <span class="tag">ASP.NET Core</span>
-                        <span class="tag">SQLite</span>
-                        <span class="tag">GitHub</span>
-                        <span class="tag">VS Code</span>
-                        <span class="tag">Visual Studio</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Project Highlights -->
-        <section class="section">
-            <div class="container">
-                <h2 class="section-title">Project Highlights</h2>
-                <p class="section-description">
-                    A short summary of selected projects. Full project details are available
-                    on the project pages.
-                </p>
-
-                <div class="timeline-list">
-                    <div class="card">
-                        <h3>Sample Unity Game Project</h3>
-                        <p class="project-date">May 2026 | Unity | C#</p>
+                    <div class="resume-file-card" aria-label="Resume PDF file">
+                        <div class="resume-file-icon" aria-hidden="true"></div>
+                        <h2>Resume PDF</h2>
                         <p>
-                            A sample Unity-based game project that demonstrates gameplay logic,
-                            user interface design, scoring, and scene management.
+                            Open or download the latest resume file from this page.
                         </p>
                     </div>
-
-                    <div class="card">
-                        <h3>Sample Flutter Mobile App</h3>
-                        <p class="project-date">March 2026 | Flutter | Dart | SQLite</p>
-                        <p>
-                            A sample mobile application project that demonstrates mobile UI design,
-                            local data storage, and app navigation.
-                        </p>
-                    </div>
-
-                    <div class="card">
-                        <h3>Sample Web Portfolio System</h3>
-                        <p class="project-date">January 2026 | HTML | CSS | JavaScript</p>
-                        <p>
-                            A personal portfolio website used to showcase academic and development
-                            projects in an organised format.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Information -->
-        <section class="section">
-            <div class="container">
-                <h2 class="section-title">Contact Information</h2>
-
-                <div class="contact-card">
-                    <ul class="contact-list">
-                        <li><strong>Email:</strong> your-email@example.com</li>
-                        <li><strong>GitHub:</strong> github.com/yourusername</li>
-                        <li><strong>LinkedIn:</strong> linkedin.com/in/yourname</li>
-                        <li><strong>Location:</strong> Malaysia</li>
-                    </ul>
                 </div>
             </div>
         </section>
@@ -161,7 +207,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>© 2026 Your Name. All rights reserved.</p>
+            <p>© 2026 Tee Wei Ning. All rights reserved.</p>
         </div>
     </footer>
 
