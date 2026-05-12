@@ -22,6 +22,20 @@ const projects = [
         detailPage: "projects/GameDevelopment/Village-of-Mist.html",
         featured: true
     },
+    {
+        id: 2,
+        title: "Money Saving Mobile App",
+        slug: "pocketsave-mobile-app",
+        date: "2026-01",
+        year: 2026,
+        month: "January",
+        category: "App Development",
+        tags: ["Flutter", "Dart", "SQLite", "Provider", "Mobile App"],
+        image: "assets/screenshots/PocketSave/Thumbnail.png",
+        summary: "PocketSave is a simple offline money-recording and savings app built with Flutter. It supports ledger records, savings goals, monthly summaries, bilingual interface support, local reminders, and backup/export features.",
+        detailPage: "projects/AppDevelopment/PocketSave.html",
+        featured: true
+    },
 ];
 
 /* =========================================================

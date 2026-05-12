@@ -6,56 +6,71 @@
     <title>My Portfolio | Home</title>
 
     <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/home.css">
 </head>
-<body>
+<body class="home-page">
 
     <div id="navbar-placeholder"></div>
 
     <main>
         <!-- Hero Section -->
-        <section class="hero">
-            <div class="container hero-content">
-                <p class="hero-subtitle">My Portfolio</p>
-                <h1 class="hero-title">Hi, I'm Tee Wei Ning</h1>
-                <p class="hero-description">
-                    This portfolio showcases my academic and personal development projects.
-                </p>
+        <section class="home-hero">
+            <div class="container home-hero-layout">
+                <div class="home-hero-text">
+                    <p class="hero-subtitle">Student Portfolio</p>
+                    <h1 class="hero-title">Hi, I'm Tee Wei Ning</h1>
+                    <p class="hero-description">
+                        This portfolio showcases my academic and personal development projects, including game development, mobile application development, and web-based systems.
+                    </p>
 
-                <div class="hero-buttons">
-                    <a href="#featured-projects" class="btn btn-primary">View Projects</a>
-                    <a href="resume.html" class="btn btn-outline">View Resume</a>
+                    <div class="hero-buttons">
+                        <a href="#featured-projects" class="btn btn-primary">View Projects</a>
+                        <a href="resume.html" class="btn btn-outline">Download Resume</a>
+                    </div>
                 </div>
+
             </div>
         </section>
 
-        <!-- About Me Section -->
-        <section class="section">
-            <div class="container">
-                <h2 class="section-title">About Me</h2>
-                <p class="section-description">
-                    I am currently pursuing a Bachelor of Information Systems (Honours) at Universiti Tunku Abdul Rahman (Perak Campus).
-                </p>
-            </div>
-        </section>
+        <!-- Overview Section -->
+        <section class="home-overview section">
+            <div class="container home-overview-grid">
+                <div class="home-intro-block">
+                    <p class="section-kicker">About</p>
+                    <h2 class="section-title">About Me</h2>
+                    <p class="section-description">
+                        I am currently pursuing a Bachelor of Information Systems (Honours) at Universiti Tunku Abdul Rahman (Perak Campus).
+                    </p>
+                    <p class="home-small-note">
+                        This website is used to organise and present my project work in a clear way.
+                    </p>
+                </div>
 
-        <!-- Skills Section -->
-        <section class="section">
-            <div class="container">
-                <h2 class="section-title">Skills & Technologies</h2>
-                <p class="section-description">
-                    These are some of the technologies and tools used in my projects.
-                </p>
+                <div class="home-skills-block">
+                    <p class="section-kicker">Skills</p>
+                    <h2 class="section-title">Skills & Technologies</h2>
+                    <p class="section-description">
+                        These tags are generated from the technologies used in my projects.
+                    </p>
 
-                <div class="tag-list" id="skills-tag-list">
-                    <!-- Skill tags will be generated from js/projects-data.js -->
+                    <div class="tag-list" id="skills-tag-list">
+                        <!-- Skill tags will be generated from js/projects-data.js -->
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Featured Projects Section -->
-        <section class="section" id="featured-projects">
+        <section class="section home-project-section" id="featured-projects">
             <div class="container">
-                <h2 class="section-title">Featured Projects</h2>
+                <div class="section-heading-row">
+                    <div>
+                        <p class="section-kicker">Selected Work</p>
+                        <h2 class="section-title">Featured Projects</h2>
+                    </div>
+                    <a href="category.html?category=all" class="text-link">View all projects</a>
+                </div>
+
                 <p class="section-description">
                     Selected projects that highlight my development experience.
                 </p>
@@ -67,9 +82,15 @@
         </section>
 
         <!-- All Projects Timeline Section -->
-        <section class="section" id="all-projects">
+        <section class="section home-timeline-section" id="all-projects">
             <div class="container">
-                <h2 class="section-title">Project Timeline</h2>
+                <div class="section-heading-row">
+                    <div>
+                        <p class="section-kicker">Archive</p>
+                        <h2 class="section-title">Project Timeline</h2>
+                    </div>
+                </div>
+
                 <p class="section-description">
                     All projects are arranged by year and month, with the latest projects shown first.
                 </p>
@@ -81,29 +102,18 @@
         </section>
 
         <!-- Contact Section -->
-        <section class="section" id="contact">
-            <div class="container">
-                <h2 class="section-title">Contact</h2>
-                <p class="section-description">
-                    Feel free to contact me for internship, job opportunities, or project discussions.
-                </p>
+        <section class="section home-contact-section" id="contact">
+            <div class="container home-contact-layout">
+                <div>
+                    <h2 class="section-title">Contact</h2>
+                    <p class="section-description">
+                        Feel free to contact me for internship, job opportunities, or project discussions.
+                    </p>
+                </div>
 
-                <div class="contact-card">
-                    <ul class="contact-list">
-                        <li><strong>Email:</strong> ningteewei@gmail.com</li>
-                        <li><strong>Location:</strong> Malaysia,Selangor</li>
-                    </ul>
-
-                    <br>
-
-                    <div class="hero-buttons">
-                        <a href="mailto:your-email@example.com" class="btn btn-primary">
-                            Send Email
-                        </a>
-                        <a href="resume.html" class="btn btn-outline">
-                            View Resume
-                        </a>
-                    </div>
+                <div class="home-contact-card">
+                    <p><strong>Email</strong><br>ningteewei@gmail.com</p>
+                    <p><strong>Location</strong><br>Malaysia, Selangor</p>
                 </div>
             </div>
         </section>
@@ -111,7 +121,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>© 2026 Your Name. All rights reserved.</p>
+            <p>© 2026 Tee Wei Ning. All rights reserved.</p>
         </div>
     </footer>
 

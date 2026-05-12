@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PocketSave Mobile App | My Portfolio</title>
+
+    <link rel="stylesheet" href="../../css/theme.css">
+</head>
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- Project Header -->
+        <section class="project-detail-header">
+            <div class="container">
+                <h1 class="project-detail-title" id="project-detail-title">PocketSave Mobile App</h1>
+
+                <p class="project-detail-meta" id="project-detail-meta">
+                    January 2026
+                </p>
+
+                <div class="tag-list" id="project-detail-tags">
+                    <!-- Tags will be generated from ../../js/projects-data.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Detail Content -->
+        <section class="detail-content">
+            <div class="container">
+
+                <!-- Overview -->
+                <div class="detail-section">
+                    <h2>Project Overview</h2>
+                    <p>
+                        PocketSave is a simple mobile application for recording daily money usage and savings activity.
+                        I developed it as an early Flutter practice project in January 2026 to learn how a mobile app can manage local data, display financial summaries, and organise records in a clear interface.
+                    </p>
+                    <p>
+                        The app is designed as an offline-first personal finance tool. Users can record income, expenses, transfers, savings goals, and monthly summaries without needing an online account.
+                    </p>
+                    <p class="detail-note">
+                        <strong>Development note:</strong> This project was created with AI-assisted coding. I used the project to practise planning the app structure, checking generated code, refining the user interface, and integrating features into a working Flutter app.
+                    </p>
+                </div>
+
+                <!-- Technical Implementation -->
+                <div class="detail-section">
+                    <h2>Technical Implementation</h2>
+                    <p class="section-lead">
+                        The app was built using Flutter and Dart with a local SQLite database. The code follows a simple layered structure, separating pages, view models, services, repositories, database helpers, and data models.
+                    </p>
+
+                    <ul class="tech-list">
+                        <li>
+                            <strong>Flutter UI</strong>
+                            <span>I used Flutter widgets to build the main app shell, bottom navigation, home dashboard, ledger page, savings goal page, summary page, and settings pages.</span>
+                        </li>
+                        <li>
+                            <strong>Provider</strong>
+                            <span>I used Provider and ChangeNotifier view models to refresh data across different tabs after adding, updating, or deleting records.</span>
+                        </li>
+                        <li>
+                            <strong>SQLite / sqflite</strong>
+                            <span>The app stores records locally using SQLite tables for accounts, goals, tags, tag logos, and ledger records.</span>
+                        </li>
+                        <li>
+                            <strong>Ledger-based balance</strong>
+                            <span>Balances are calculated from ledger records instead of being manually stored as fixed values. This makes the summary and savings data more consistent.</span>
+                        </li>
+                        <li>
+                            <strong>fl_chart</strong>
+                            <span>The monthly summary page uses chart components to show income, expenses, savings, daily net movement, and spending categories.</span>
+                        </li>
+                        <li>
+                            <strong>Localisation</strong>
+                            <span>The app includes English and Chinese interface text, including default channels, income sources, and expense categories.</span>
+                        </li>
+                        <li>
+                            <strong>Local reminder</strong>
+                            <span>A daily reminder feature was included to help users remember to record their money usage.</span>
+                        </li>
+                        <li>
+                            <strong>Backup and export</strong>
+                            <span>The app can export backup data as JSON and ledger records as CSV for personal storage or spreadsheet use.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Main Features -->
+                <div class="detail-section">
+                    <h2>Main Features</h2>
+                    <p class="section-lead">
+                        The main purpose of the app is to help users record money movement and understand their monthly financial situation in a simple way.
+                    </p>
+
+                    <div class="feature-flow">
+                        <div class="feature-flow-item">
+                            <h3>Home dashboard</h3>
+                            <p>The home page summarises Flow balance, total savings, monthly records, savings rate, top expense category, and recent records.</p>
+                        </div>
+                        <div class="feature-flow-item">
+                            <h3>Ledger management</h3>
+                            <p>Users can add, edit, and delete money records such as income, expenses, transfers to savings, and allocation to savings goals.</p>
+                        </div>
+                        <div class="feature-flow-item">
+                            <h3>Savings goals</h3>
+                            <p>Users can create goals with target amount, due date, progress tracking, and optional notes. Money can be allocated to or withdrawn from goals.</p>
+                        </div>
+                        <div class="feature-flow-item">
+                            <h3>Monthly summary</h3>
+                            <p>The summary page shows monthly income, expense, net change, savings amount, daily movement, top expenses, and active goal progress.</p>
+                        </div>
+                        <div class="feature-flow-item">
+                            <h3>Custom tags</h3>
+                            <p>The app supports channels, income sources, and expense categories. Users can manage their own tags and assign icons to them.</p>
+                        </div>
+                        <div class="feature-flow-item">
+                            <h3>Settings and export</h3>
+                            <p>The settings area includes language selection, daily reminder, backup/export, and tools for managing categories and logo items.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="detail-subtitle">Main app sections</h3>
+                    <div class="mini-game-overview">
+                        <div class="mini-game-item">
+                            <span class="mini-game-number">01</span>
+                            <div>
+                                <h4>Home</h4>
+                                <p>Displays the user's main financial overview and quick access to adding new records.</p>
+                            </div>
+                        </div>
+                        <div class="mini-game-item">
+                            <span class="mini-game-number">02</span>
+                            <div>
+                                <h4>Ledger</h4>
+                                <p>Shows each money record by date and allows users to review the movement of money clearly.</p>
+                            </div>
+                        </div>
+                        <div class="mini-game-item">
+                            <span class="mini-game-number">03</span>
+                            <div>
+                                <h4>Savings</h4>
+                                <p>Manages savings goals and shows the current progress for each goal.</p>
+                            </div>
+                        </div>
+                        <div class="mini-game-item">
+                            <span class="mini-game-number">04</span>
+                            <div>
+                                <h4>Summary</h4>
+                                <p>Uses charts and summary cards to help users understand monthly financial patterns.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Screenshots -->
+                <div class="detail-section screenshots-section">
+                    <h2>Interface Preview</h2>
+                    <p class="section-lead">
+                        These preview images show the main interface idea of the Flutter app based on the implemented pages and features.
+                    </p>
+
+                    <div class="screenshot-grid">
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/PocketSave/Home.png" alt="PocketSave home dashboard preview">
+                            <p class="screenshot-caption">
+                                Preview 1: Home Dashboard.
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/PocketSave/Ledger.png" alt="PocketSave ledger page preview">
+                            <p class="screenshot-caption">
+                                Preview 2: Ledger Records.
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/PocketSave/Goals.png" alt="PocketSave savings goals preview">
+                            <p class="screenshot-caption">
+                                Preview 3: Savings Goals.
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/PocketSave/Summary.png" alt="PocketSave monthly summary preview">
+                            <p class="screenshot-caption">
+                                Preview 4: Monthly Summary.
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/PocketSave/Settings.png" alt="PocketSave settings page preview">
+                            <p class="screenshot-caption">
+                                Preview 5: Settings and Tools.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div class="detail-section">
+                    <h2>Project Links</h2>
+
+                    <div class="hero-buttons">
+                        <a href="../../category.html?category=all" class="btn btn-outline">Back to All Projects</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Tee Wei Ning. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/projects-data.js"></script>
+    <script src="../../js/navbar.js"></script>
+    <script src="../../js/project-detail.js"></script>
+</body>
+</html>
