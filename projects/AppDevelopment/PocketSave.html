@@ -3,26 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PocketSave Mobile App | My Portfolio</title>
+    <title>PocketSave | Tee Wei Ning</title>
 
+    <meta name="description" content="Portfolio of Tee Wei Ning — games and mobile apps, with screenshots, technical details and playable demos.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PocketSave | Tee Wei Ning">
+    <meta property="og:description" content="Portfolio of Tee Wei Ning — games and mobile apps, with screenshots, technical details and playable demos.">
+    <meta property="og:url" content="https://lan303012.github.io/portfolio/projects/AppDevelopment/PocketSave.html">
+    <meta property="og:image" content="https://lan303012.github.io/portfolio/assets/screenshots/VillageOfMist/Dialog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var mode = localStorage.getItem("portfolio-mode");
+                if (mode !== "light" && mode !== "dark") {
+                    mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                }
+                document.documentElement.setAttribute("data-mode", mode);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
     <link rel="stylesheet" href="../../css/theme.css">
 </head>
 <body>
 
     <div id="navbar-placeholder"></div>
 
-    <main>
+    <main data-theme="amber">
         <!-- Project Header -->
         <section class="project-detail-header">
             <div class="container">
-                <h1 class="project-detail-title" id="project-detail-title">PocketSave Mobile App</h1>
+                <a href="../../category.html?category=all" class="detail-back-link jp-link">← Back to All Projects</a>
 
-                <p class="project-detail-meta" id="project-detail-meta">
-                    January 2026
-                </p>
+                <div class="detail-hero-card hero-reveal">
+                    <p class="project-detail-meta" id="project-detail-meta">
+                        Jan 2026 · App Development
+                    </p>
 
-                <div class="tag-list" id="project-detail-tags">
-                    <!-- Tags will be generated from ../../js/projects-data.js -->
+                    <h1 class="project-detail-title" id="project-detail-title">
+                        <span class="reveal-mask">
+                            <span class="reveal-line">PocketSave</span>
+                        </span>
+                    </h1>
+
+                    <p class="project-detail-tagline" id="project-detail-tagline"></p>
+
+                    <div class="tag-list" id="project-detail-tags">
+                        <!-- Tags generated from ../../js/projects-data.js -->
+                    </div>
                 </div>
             </div>
         </section>
@@ -31,8 +64,53 @@
         <section class="detail-content">
             <div class="container">
 
+                <!-- Screenshots -->
+                <div class="detail-section screenshots-section reveal-item">
+                    <h2>Screenshots</h2>
+                    <p class="section-lead">
+                        Screenshots from the working Flutter app.
+                    </p>
+
+                    <div class="screenshot-grid" data-gallery="portrait">
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/PocketSave/Home.png" alt="PocketSave home dashboard preview" loading="lazy">
+                            <p class="screenshot-caption">
+                                Home Dashboard
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/PocketSave/Ledger.png" alt="PocketSave ledger page preview" loading="lazy">
+                            <p class="screenshot-caption">
+                                Ledger Records
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/PocketSave/Goals.png" alt="PocketSave savings goals preview" loading="lazy">
+                            <p class="screenshot-caption">
+                                Savings Goals
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/PocketSave/Summary.png" alt="PocketSave monthly summary preview" loading="lazy">
+                            <p class="screenshot-caption">
+                                Monthly Summary
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/PocketSave/Settings.png" alt="PocketSave settings page preview" loading="lazy">
+                            <p class="screenshot-caption">
+                                Settings and Tools
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Overview -->
-                <div class="detail-section">
+                <div class="detail-section reveal-item">
                     <h2>Project Overview</h2>
                     <p>
                         PocketSave is a simple mobile application for recording daily money usage and savings activity.
@@ -47,7 +125,7 @@
                 </div>
 
                 <!-- Technical Implementation -->
-                <div class="detail-section">
+                <div class="detail-section reveal-item">
                     <h2>Technical Implementation</h2>
                     <p class="section-lead">
                         The app was built using Flutter and Dart with a local SQLite database. The code follows a simple layered structure, separating pages, view models, services, repositories, database helpers, and data models.
@@ -90,7 +168,7 @@
                 </div>
 
                 <!-- Main Features -->
-                <div class="detail-section">
+                <div class="detail-section reveal-item">
                     <h2>Main Features</h2>
                     <p class="section-lead">
                         The main purpose of the app is to help users record money movement and understand their monthly financial situation in a simple way.
@@ -124,30 +202,30 @@
                     </div>
 
                     <h3 class="detail-subtitle">Main app sections</h3>
-                    <div class="mini-game-overview">
-                        <div class="mini-game-item">
-                            <span class="mini-game-number">01</span>
+                    <div class="module-overview-grid">
+                        <div class="module-overview-item">
+                            <span class="module-number">01</span>
                             <div>
                                 <h4>Home</h4>
                                 <p>Displays the user's main financial overview and quick access to adding new records.</p>
                             </div>
                         </div>
-                        <div class="mini-game-item">
-                            <span class="mini-game-number">02</span>
+                        <div class="module-overview-item">
+                            <span class="module-number">02</span>
                             <div>
                                 <h4>Ledger</h4>
                                 <p>Shows each money record by date and allows users to review the movement of money clearly.</p>
                             </div>
                         </div>
-                        <div class="mini-game-item">
-                            <span class="mini-game-number">03</span>
+                        <div class="module-overview-item">
+                            <span class="module-number">03</span>
                             <div>
                                 <h4>Savings</h4>
                                 <p>Manages savings goals and shows the current progress for each goal.</p>
                             </div>
                         </div>
-                        <div class="mini-game-item">
-                            <span class="mini-game-number">04</span>
+                        <div class="module-overview-item">
+                            <span class="module-number">04</span>
                             <div>
                                 <h4>Summary</h4>
                                 <p>Uses charts and summary cards to help users understand monthly financial patterns.</p>
@@ -156,66 +234,14 @@
                     </div>
                 </div>
 
-                <!-- Screenshots -->
-                <div class="detail-section screenshots-section">
-                    <h2>Interface Preview</h2>
-                    <p class="section-lead">
-                        These preview images show the main interface idea of the Flutter app based on the implemented pages and features.
-                    </p>
-
-                    <div class="screenshot-grid">
-                        <div class="screenshot-card">
-                            <img src="../../assets/screenshots/PocketSave/Home.png" alt="PocketSave home dashboard preview">
-                            <p class="screenshot-caption">
-                                Preview 1: Home Dashboard.
-                            </p>
-                        </div>
-
-                        <div class="screenshot-card">
-                            <img src="../../assets/screenshots/PocketSave/Ledger.png" alt="PocketSave ledger page preview">
-                            <p class="screenshot-caption">
-                                Preview 2: Ledger Records.
-                            </p>
-                        </div>
-
-                        <div class="screenshot-card">
-                            <img src="../../assets/screenshots/PocketSave/Goals.png" alt="PocketSave savings goals preview">
-                            <p class="screenshot-caption">
-                                Preview 3: Savings Goals.
-                            </p>
-                        </div>
-
-                        <div class="screenshot-card">
-                            <img src="../../assets/screenshots/PocketSave/Summary.png" alt="PocketSave monthly summary preview">
-                            <p class="screenshot-caption">
-                                Preview 4: Monthly Summary.
-                            </p>
-                        </div>
-
-                        <div class="screenshot-card">
-                            <img src="../../assets/screenshots/PocketSave/Settings.png" alt="PocketSave settings page preview">
-                            <p class="screenshot-caption">
-                                Preview 5: Settings and Tools.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Links -->
-                <div class="detail-section">
-                    <h2>Project Links</h2>
-
-                    <div class="hero-buttons">
-                        <a href="../../category.html?category=all" class="btn btn-outline">Back to All Projects</a>
-                    </div>
-                </div>
             </div>
         </section>
     </main>
 
     <footer class="footer">
-        <div class="container">
+        <div class="container footer-inner">
             <p>© 2026 Tee Wei Ning. All rights reserved.</p>
+            <a href="../../index.html" class="jp-link">← Back to Home</a>
         </div>
     </footer>
 

@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clip Studio | Tee Wei Ning</title>
+
+    <meta name="description" content="Clip Studio：为了用零碎时间继续做直播切片而做的个人工具，涵盖字幕、截取片段、AI 字幕初版、缩图与导出。">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Clip Studio | Tee Wei Ning">
+    <meta property="og:description" content="为了用零碎时间继续做直播切片而做的个人工具。">
+    <meta property="og:url" content="https://lan303012.github.io/portfolio/projects/Tools/Clip-Studio.html">
+    <meta property="og:image" content="https://lan303012.github.io/portfolio/assets/screenshots/ClipStudio/videos.jpg?v=2">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var mode = localStorage.getItem("portfolio-mode");
+                if (mode !== "light" && mode !== "dark") {
+                    mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                }
+                document.documentElement.setAttribute("data-mode", mode);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap">
+    <link rel="stylesheet" href="../../css/theme.css">
+    <link rel="stylesheet" href="../../css/clip-studio.css">
+</head>
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <main data-theme="violet" class="cs-v2">
+        <!-- Sticky 5-Act Jump Navigation + Live Reading Progress -->
+        <div class="cs-toc-bar">
+            <div class="container cs-toc-inner">
+                <a href="../../category.html?category=all" class="cs-toc-back jp-link">← All Projects</a>
+                <nav class="cs-toc-links" aria-label="章节导航">
+                    <a href="#act-why" class="cs-toc-link is-active">01 缘起</a>
+                    <a href="#act-workflow" class="cs-toc-link">02 核心工作流</a>
+                    <a href="#act-infra" class="cs-toc-link">03 远程与架构</a>
+                    <a href="#act-agent" class="cs-toc-link">04 Agent 与 Skill</a>
+                    <a href="#act-retro" class="cs-toc-link">05 复盘与边界</a>
+                </nav>
+            </div>
+            <div class="cs-read-progress" aria-hidden="true">
+                <span class="cs-read-progress-fill" id="cs-read-progress-fill"></span>
+            </div>
+        </div>
+
+        <!-- Hero & Scroll-Scaled Overview Video -->
+        <section class="cs-hero-wrap">
+            <div class="container">
+                <div class="cs-hero-card hero-reveal">
+                    <div class="cs-hero-top">
+                        <p class="project-detail-meta" id="project-detail-meta">
+                            Oct 2026 · Tools
+                        </p>
+                        <span class="cs-private-note">私人工具，只在我自己的电脑上运行，所以没有在线试用和源码链接。</span>
+                    </div>
+
+                    <h1 class="project-detail-title" id="project-detail-title">
+                        <span class="reveal-mask">
+                            <span class="reveal-line">Clip Studio</span>
+                        </span>
+                    </h1>
+
+                    <p class="cs-hero-tagline" id="project-detail-tagline">
+                        把直播变成带字幕切片的个人工作站，在外面也能用零碎时间做
+                    </p>
+
+                    <div class="tag-list" id="project-detail-tags">
+                        <!-- Tags generated from ../../js/projects-data.js -->
+                    </div>
+                </div>
+
+                <figure class="cs-hero-media">
+                    <div class="cs-video-shell">
+                        <video class="cs-video" src="../../assets/video/ClipStudio/overview.mp4" poster="../../assets/video/ClipStudio/overview.jpg" muted loop playsinline preload="none" data-autoplay aria-label="示范：从影片列表进入一支影片，依序看片段、字幕、导出"></video>
+                    </div>
+                    <figcaption class="cs-caption">从影片列表进入一支影片，依序是片段、字幕、缩图、导出四个步骤（点击视频可随时暂停细看或拖动进度）。</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 5 Acts -->
+        <div class="container cs-acts">
+
+            <!-- ACT 01: WHY & GOALS -->
+            <section id="act-why" class="cs-act">
+                <span class="cs-act-rule" aria-hidden="true"></span>
+                <div class="cs-why-grid">
+                    <div class="cs-why-copy">
+                        <span class="cs-act-kicker">01 · WHY</span>
+                        <h2 class="cs-act-title"><span class="cs-title-clip"><span>只剩<em class="cs-em">零碎时间</em>，也要能继续做切片</span></span></h2>
+                        <p class="cs-stagger">我平常会做直播切片视频。读书和放假的时候，我可以花一整个下午做一支：看直播、找片段、录屏、听写字幕、翻译、做缩图，再慢慢剪。</p>
+                        <p class="cs-stagger">开始实习以后，整块的时间没有了，只剩下<mark class="cs-hl">下班后和路上的零碎时间</mark>。照原来的做法，一支影片根本做不完。所以我给自己做了这个工具，目标只有两个：</p>
+                    </div>
+
+                    <div class="cs-goal-stack">
+                        <article class="cs-goal-card cs-spotlight-card cs-stagger">
+                            <span class="cs-goal-tag">目标 1 · FRAGMENTED TIME</span>
+                            <h3>能用零碎时间做</h3>
+                            <p>每一步都能<strong class="cs-strong">随时停下、随时接着做</strong>。不在家的时候，用笔记本或手机打开就能继续。</p>
+                        </article>
+                        <article class="cs-goal-card is-goal-2 cs-spotlight-card cs-stagger">
+                            <span class="cs-goal-tag">目标 2 · AUTOMATION</span>
+                            <h3>机械的工作交给工具</h3>
+                            <p>复制字幕、录屏、对时间轴、整理文件这些事不再花我的时间，<mark class="cs-hl-emerald">我只做需要判断的部分</mark>。</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACT 02: DOCKED 5-STEP WORKFLOW CONSOLE -->
+            <section id="act-workflow" class="cs-act">
+                <span class="cs-act-rule" aria-hidden="true"></span>
+                <div class="cs-act-head-row">
+                    <div>
+                        <span class="cs-act-kicker">02 · WORKFLOW</span>
+                        <h2 class="cs-act-title"><span class="cs-title-clip"><span>一场直播，开出<em class="cs-em">一支或多支</em>影片</span></span></h2>
+                        <p class="cs-act-lead cs-stagger">一切从一场直播开始：先加入直播，再从里面开出影片。<strong class="cs-strong">每支影片是一页</strong>，按四个步骤往下走，做到一半随时可以停，下次打开会接着上次的进度。</p>
+                    </div>
+
+                    <div class="cs-step-arrows cs-stagger">
+                        <button type="button" class="cs-arrow-btn" id="cs-step-prev">← 上一步</button>
+                        <button type="button" class="cs-arrow-btn" id="cs-step-next">下一步 →</button>
+                    </div>
+                </div>
+
+                <!-- Unified Console with Docked Sliding Stepper -->
+                <div class="cs-stage-shell cs-stagger">
+                    <div class="cs-stepper-wrap">
+                        <div class="cs-stepper" role="tablist" aria-label="制作流程步骤">
+                            <span class="cs-stepper-indicator" id="cs-stepper-indicator" aria-hidden="true"></span>
+                            <button type="button" class="cs-step-tab is-active" role="tab" aria-selected="true" data-cs-tab="0">
+                                <span class="cs-step-num">STEP 0</span>
+                                <span class="cs-step-name">拿字幕</span>
+                                <span class="cs-step-mini">抓下整场字幕</span>
+                            </button>
+                            <button type="button" class="cs-step-tab" role="tab" aria-selected="false" data-cs-tab="1">
+                                <span class="cs-step-num">STEP 1</span>
+                                <span class="cs-step-name">截取片段</span>
+                                <span class="cs-step-mini">只下载需要的部分</span>
+                            </button>
+                            <button type="button" class="cs-step-tab" role="tab" aria-selected="false" data-cs-tab="2">
+                                <span class="cs-step-num">STEP 2</span>
+                                <span class="cs-step-name">字幕</span>
+                                <span class="cs-step-mini">AI 初版，我再修改</span>
+                            </button>
+                            <button type="button" class="cs-step-tab" role="tab" aria-selected="false" data-cs-tab="3">
+                                <span class="cs-step-num">STEP 3</span>
+                                <span class="cs-step-name">缩图</span>
+                                <span class="cs-step-mini">Agent 做图，我改到满意</span>
+                            </button>
+                            <button type="button" class="cs-step-tab" role="tab" aria-selected="false" data-cs-tab="4">
+                                <span class="cs-step-num">STEP 4</span>
+                                <span class="cs-step-name">导出与剪辑</span>
+                                <span class="cs-step-mini">一次带走所有文件</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 0: TRANSCRIPT -->
+                    <div class="cs-wf-panel is-active" role="tabpanel" data-cs-panel="0">
+                        <div class="cs-stage-media">
+                            <figure>
+                                <div class="cs-video-shell">
+                                    <video class="cs-video" src="../../assets/video/ClipStudio/transcript.mp4" poster="../../assets/video/ClipStudio/transcript.jpg" muted loop playsinline preload="none" data-autoplay aria-label="示范：搜索整场字幕，找到片段，一键复制全部字幕"></video>
+                                </div>
+                                <figcaption class="cs-caption">搜索“cover”找到 <code class="cs-code">37:30</code> 那句（就是后面示范影片的片段），再一键复制全部字幕交给 AI。</figcaption>
+                            </figure>
+                        </div>
+                        <div class="cs-stage-body">
+                            <div class="cs-stage-intro">
+                                <h3>整场字幕，<em class="cs-em">一键交给 AI</em> 找片段</h3>
+                                <p>找值得剪的片段，我的做法一直没变：把整场直播的字幕交给 AI，问它哪些段落值得做成影片，AI 会连同时间点一起列出来。不一样的是拿字幕这一步。</p>
+                            </div>
+                            <div class="cs-compare">
+                                <div class="cs-compare-box">
+                                    <span class="cs-compare-tag">✕ 以前</span>
+                                    <p>在 YouTube 打开字幕记录，一场两小时的直播要从上往下一直拉，一段段复制出来。</p>
+                                </div>
+                                <div class="cs-compare-box is-now">
+                                    <span class="cs-compare-tag">✓ 现在</span>
+                                    <p>贴上直播网址，工具自动抓下整场字幕，<strong class="cs-strong">一键“复制全部”或下载</strong>，直接贴给 AI。</p>
+                                </div>
+                            </div>
+                            <p>字幕也能直接搜索；在字幕上点<mark class="cs-hl">开头和结尾两句</mark>，就能框出一段，开成新影片。</p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 1: CLIP -->
+                    <div class="cs-wf-panel" role="tabpanel" data-cs-panel="1" hidden>
+                        <div class="cs-stage-media">
+                            <figure>
+                                <div class="cs-video-shell">
+                                    <video class="cs-video" src="../../assets/video/ClipStudio/clip.mp4" poster="../../assets/video/ClipStudio/clip.jpg" muted loop playsinline preload="none" data-autoplay aria-label="示范：只截取需要的 1 分 16 秒并播放预览"></video>
+                                </div>
+                                <figcaption class="cs-caption">示范影片只截了 <code class="cs-code">00:37:20–00:38:36</code> 这 1 分 16 秒，截好就能直接预览。</figcaption>
+                            </figure>
+                        </div>
+                        <div class="cs-stage-body">
+                            <h3>只下载需要的<em class="cs-em">那几分钟</em></h3>
+                            <div class="cs-compare">
+                                <div class="cs-compare-box">
+                                    <span class="cs-compare-tag">✕ 以前</span>
+                                    <p>用 <code class="cs-code">OBS</code> 录需要的片段：先把直播拉到那个位置，照实际速度播放，片段多长就要录多长；有好几段就重复好几次，录完还要剪掉多余的头尾。</p>
+                                </div>
+                                <div class="cs-compare-box is-now">
+                                    <span class="cs-compare-tag">✓ 现在</span>
+                                    <p>输入 AI 给的时间点，按“截取”，工具只下载那几段，<strong class="cs-strong">几分钟就拿到 <code class="cs-code">1080p</code> 的片段</strong>。</p>
+                                </div>
+                            </div>
+                            <div class="cs-tri-features">
+                                <div class="cs-tri-item">
+                                    <strong><span class="cs-tri-dot"></span>多段拼接</strong>
+                                    <p>一支影片可以由几段组成，把一场直播里分散的精华放在一起。</p>
+                                </div>
+                                <div class="cs-tri-item">
+                                    <strong><span class="cs-tri-dot"></span>去除 BGM</strong>
+                                    <p>拿掉背景音乐、只留人声，原片保留不动。</p>
+                                </div>
+                                <div class="cs-tri-item">
+                                    <strong><span class="cs-tri-dot"></span>自动粗剪</strong>
+                                    <p>删掉没有讲话的空白，空白多长才删可以自己设定。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: CAPTIONS -->
+                    <div class="cs-wf-panel" role="tabpanel" data-cs-panel="2" hidden>
+                        <div class="cs-stage-media">
+                            <figure>
+                                <div class="cs-video-shell">
+                                    <video class="cs-video" src="../../assets/video/ClipStudio/captions.mp4" poster="../../assets/video/ClipStudio/captions.jpg" muted loop playsinline preload="none" data-autoplay aria-label="示范：播放时字幕叠在画面上，点开待确认的句子"></video>
+                                </div>
+                                <figcaption class="cs-caption">字幕直接叠在画面上预览；橙色是 AI 标了<mark class="cs-hl-amber">“待确认”</mark>的句子，点开能看到原因。</figcaption>
+                            </figure>
+                        </div>
+                        <div class="cs-stage-body">
+                            <div class="cs-stage-intro">
+                                <h3>AI 做<em class="cs-em">初版</em>，人来<em class="cs-em-emerald">把关</em></h3>
+                                <p><strong class="cs-strong">初版只是起点。</strong>AI 的翻译还做不出人类翻译的语气和节奏，所以我仍然会花大量时间逐句修改，让字幕读起来像人翻的。工具省掉的是听写和对时间轴这些机械工作，<mark class="cs-hl-emerald">翻译质量还是由我把关</mark>。</p>
+                            </div>
+                            <div class="cs-compare">
+                                <div class="cs-compare-box">
+                                    <span class="cs-compare-tag">✕ 以前</span>
+                                    <p>自己一句句听写、翻译，再一句句拉时间轴对准。</p>
+                                </div>
+                                <div class="cs-compare-box is-now">
+                                    <span class="cs-compare-tag">✓ 现在</span>
+                                    <p>工具先做出初版：识别语音、对好时间轴、翻成繁体中文，再把没把握的句子标成<mark class="cs-hl-amber">“待确认”</mark>。</p>
+                                </div>
+                            </div>
+                            <div class="cs-sub-split">
+                                <div>
+                                    <h4>对话修改，只用在低级错误上</h4>
+                                    <p>字幕旁边有一个对话框，可以直接让 AI 改字幕。它只适合修正明显的错误，例如人名写错、同一个词前后译法不一致；更细的语气调整，还是我自己改。</p>
+                                    <p>识别用 <code class="cs-code">faster-whisper</code> 取得每个字的时间点，再和 YouTube 字幕对照；翻译按我写的字幕规范 <code class="cs-code">Skill</code> 进行，人名和常用梗用固定词表统一译法。</p>
+                                </div>
+                                <figure class="story-figure cs-sub-figure">
+                                    <img src="../../assets/screenshots/ClipStudio/caption-chat.jpg" alt="字幕对话面板" loading="lazy">
+                                    <figcaption class="cs-caption">字幕对话：修正一个词的译法、撤销一句修改。</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: THUMBNAIL -->
+                    <div class="cs-wf-panel" role="tabpanel" data-cs-panel="3" hidden>
+                        <div class="cs-stage-media">
+                            <figure class="story-figure">
+                                <div class="cs-thumb-layout">
+                                    <div class="cs-thumb-main">
+                                        <img src="../../assets/screenshots/ClipStudio/thumb-v4.jpg" alt="示范影片的缩图，改了四次才定稿" loading="lazy">
+                                    </div>
+                                    <div class="cs-thumb-side">
+                                        <img src="../../assets/screenshots/ClipStudio/gallery-kaela.jpg" alt="缩图作品 Kaela" loading="lazy">
+                                        <img src="../../assets/screenshots/ClipStudio/gallery-roa.jpg" alt="缩图作品 Roa" loading="lazy">
+                                        <img src="../../assets/screenshots/ClipStudio/gallery-kronii.jpg" alt="缩图作品 Kronii" loading="lazy">
+                                    </div>
+                                </div>
+                                <figcaption class="cs-caption">左：示范影片的缩图，改了四次才定稿；右：用同一套流程做的其他缩图（点击任意图片可放大预览）。</figcaption>
+                            </figure>
+                        </div>
+                        <div class="cs-stage-body">
+                            <div class="cs-stage-intro">
+                                <h3>用 AI 做缩图，但<em class="cs-em-amber">不用 AI 生成的图</em></h3>
+                                <p>以前做缩图要自己找画面、截图、去背、排版、写字，每换一个想法就要在修图软件里重来一遍。</p>
+                                <p>现在我跟 Agent 说想要的方向，它会读字幕找出最有梗的一句、写好标题字，再用我自己做的缩图工具 <code class="cs-code">ThumbnailStudio</code> 排版和输出。<mark class="cs-hl">人物从影片画面截取、去背，不用 AI 生成图片</mark>，所以做出来没有“AI 味”。</p>
+                                <p>AI 不会一次就做好，我会一直提意见让它改，直到满意为止。<code class="cs-code">ThumbnailStudio</code> 之后会单独介绍。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: EXPORT & EDITOR (Full-Width Toggle!) -->
+                    <div class="cs-wf-panel" role="tabpanel" data-cs-panel="4" hidden>
+                        <div class="cs-stage-media">
+                            <div class="cs-sub-toggle-row">
+                                <span class="cs-caption" style="margin-top: 0;">切换查看全宽画面：</span>
+                                <div class="cs-pill-switch" role="group" aria-label="切换多轨剪辑器与导出页">
+                                    <button type="button" class="is-active" data-step4-btn="editor">多轨剪辑器（视频）</button>
+                                    <button type="button" data-step4-btn="export">导出页（截图）</button>
+                                </div>
+                            </div>
+
+                            <div class="cs-sub-panel is-active" data-step4-panel="editor">
+                                <figure>
+                                    <div class="cs-video-shell">
+                                        <video class="cs-video" src="../../assets/video/ClipStudio/editor.mp4" poster="../../assets/video/ClipStudio/editor.jpg" muted loop playsinline preload="none" data-autoplay aria-label="示范：剪辑器播放与在时间轴上跳转"></video>
+                                    </div>
+                                    <figcaption class="cs-caption">多轨剪辑器：上面是按主播配色的字幕轨，下面是去掉 BGM 的影片和人声轨。</figcaption>
+                                </figure>
+                            </div>
+
+                            <div class="cs-sub-panel" data-step4-panel="export">
+                                <figure class="story-figure">
+                                    <img class="cs-export-img" src="../../assets/screenshots/ClipStudio/export.jpg?v=2" alt="导出页" loading="lazy">
+                                    <figcaption class="cs-caption">导出页：勾选要的文件，一次导出（点击图片可放大）。</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                        <div class="cs-stage-body">
+                            <div class="cs-stage-intro">
+                                <h3>一次带走<em class="cs-em">全部文件</em></h3>
+                                <p>勾选要的文件：影片、繁中字幕、英文字幕、最终版缩图，一次导出。</p>
+                                <p>剪辑我大部分时候是回家用 <code class="cs-code">CapCut</code> 做。工具里也有一个多轨剪辑器，主要用来给 <code class="cs-code">CapCut</code> 剪好的影片烧上固定样式的字幕，<mark class="cs-hl">每个主播自动套用自己的代表色</mark>，不用每次重新设定。为什么不直接在这个剪辑器里剪，第 05 部分“复盘与边界”会说明。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ACT 03: REMOTE + SELF-HOSTED SERVER + INTERACTIVE ARCHITECTURE -->
+            <section id="act-infra" class="cs-act">
+                <span class="cs-act-rule" aria-hidden="true"></span>
+                <!-- Part A: Remote Mobile -->
+                <div class="cs-remote-grid">
+                    <div class="cs-remote-copy">
+                        <span class="cs-act-kicker is-sky">03 · REMOTE &amp; ARCHITECTURE</span>
+                        <h2 class="cs-act-title"><span class="cs-title-clip"><span>不在家，也能用<em class="cs-em">零碎时间</em>做</span></span></h2>
+                        <div class="cs-compare">
+                            <div class="cs-compare-box">
+                                <span class="cs-compare-tag">✕ 以前</span>
+                                <p>所有步骤都要坐在家里的电脑前做，不在家就什么都做不了。</p>
+                            </div>
+                            <div class="cs-compare-box is-now">
+                                <span class="cs-compare-tag">✓ 现在</span>
+                                <p>工具在家里的电脑上跑。在外面不管带的是笔记本还是手机，<strong class="cs-strong">打开浏览器就能接着做</strong>。</p>
+                            </div>
+                        </div>
+                        <p class="cs-stagger">一支影片可以拆成几个小块，有空的时候做一点：加直播、复制字幕、截取片段、改字幕、挑缩图。下载、语音识别、去 BGM 这些重的工作都在家里的电脑上完成，<mark class="cs-hl">带出门的设备只负责操作</mark>。</p>
+                        <p class="cs-stagger">界面也做了手机版排版，所以就算只带手机，轻的步骤也能做。设备之间通过 <code class="cs-code">Tailscale</code> 私人网络连接，工具不会暴露在公开网络上。</p>
+                    </div>
+
+                    <figure class="cs-phone-col cs-stagger">
+                        <div class="cs-phone-bezel">
+                            <div class="cs-video-shell">
+                                <video class="cs-video" src="../../assets/video/ClipStudio/mobile.mp4" poster="../../assets/video/ClipStudio/mobile.jpg" muted loop playsinline preload="none" data-autoplay aria-label="示范：手机版浏览直播、进入字幕并搜索"></video>
+                            </div>
+                        </div>
+                        <figcaption class="cs-caption">手机版：浏览直播、进入字幕、搜索 cover。</figcaption>
+                    </figure>
+                </div>
+
+                <!-- Part B: Self-Hosted Server (All 6 Spotlight Cards with Semantic Badges) -->
+                <div class="cs-server-block">
+                    <h3 class="cs-block-subhead cs-stagger">家里的电脑，就是这个工具的<em class="cs-em">服务器</em></h3>
+                    <p class="cs-block-lead cs-stagger">Clip Studio 没有放在云端，而是用我自己的电脑当服务器：下载、语音识别、去 BGM、合成影片都在这台电脑上跑，影片和资料也都存在这里。笔记本和手机只是用浏览器去操作它，所以<strong class="cs-strong">不用付云端主机和流量的费用</strong>，重的运算也能用上自己显卡的 <code class="cs-code">NVENC</code> 硬件编码。</p>
+
+                    <div class="cs-spec-grid">
+                        <article class="cs-spec-card cs-spotlight-card cs-stagger">
+                            <div class="cs-spec-top">
+                                <span class="cs-spec-k">SERVICES</span>
+                                <span class="cs-spec-metric">2× FastAPI</span>
+                            </div>
+                            <h4>两个服务，一键启动</h4>
+                            <p>主站和剪辑器各是一个 <code class="cs-code">FastAPI</code> 服务，双击启动脚本就会一起开好。启动前会先检查：已经有同版本在跑就直接沿用，端口被别的程序占用就提示，不会开出两个。关掉启动视窗后，服务会继续在后台运行。</p>
+                        </article>
+                        <article class="cs-spec-card cs-spotlight-card cs-stagger">
+                            <div class="cs-spec-top">
+                                <span class="cs-spec-k">QUEUE</span>
+                                <span class="cs-spec-metric is-amber">1 串行队列</span>
+                            </div>
+                            <h4>重活排队，一次一个</h4>
+                            <p>下载、语音识别、去 BGM 这些吃资源的任务会排进队列，由一个后台程序依序处理，<strong class="cs-strong">一次只跑一个</strong>，电脑不会被同时塞满。任务的进度会写进数据库，网页随时都能看到做到哪里。</p>
+                        </article>
+                        <article class="cs-spec-card cs-spotlight-card cs-stagger">
+                            <div class="cs-spec-top">
+                                <span class="cs-spec-k">DATABASE</span>
+                                <span class="cs-spec-metric is-sky">SQLite WAL</span>
+                            </div>
+                            <h4>SQLite 数据库</h4>
+                            <p>主站用 <code class="cs-code">SQLite (WAL)</code> 记录任务、日志、素材文件夹，以及缩图的每一次对话和每一个版本；同一个缩图请求不会被重复建立。剪辑器另有自己的数据库，存剪辑工程。</p>
+                            <ul class="cs-mini-tags" aria-label="数据表">
+                                <li>jobs</li>
+                                <li>logs</li>
+                                <li>resource_folders</li>
+                                <li>thumbnail_sessions</li>
+                                <li>thumbnail_versions</li>
+                            </ul>
+                        </article>
+                        <article class="cs-spec-card cs-spotlight-card cs-stagger">
+                            <div class="cs-spec-top">
+                                <span class="cs-spec-k">PRIVATE NETWORK</span>
+                                <span class="cs-spec-metric is-sky">Tailscale HTTPS</span>
+                            </div>
+                            <h4>只对自己开放</h4>
+                            <p>通过 <code class="cs-code">Tailscale</code> 在我的私人网络里开 HTTPS 入口，只有登录同一个账号的设备连得到，公开网络看不到这个工具。设定脚本也会先检查，不会覆盖电脑上其他服务已经在用的入口。</p>
+                        </article>
+                        <article class="cs-spec-card cs-spotlight-card cs-stagger">
+                            <div class="cs-spec-top">
+                                <span class="cs-spec-k">SAFETY</span>
+                                <span class="cs-spec-metric is-emerald">单实例锁</span>
+                            </div>
+                            <h4>防止资料被写坏</h4>
+                            <p>同一个资料文件夹只允许一个服务实例在跑，避免两边同时写入；服务日志会自动轮替，不会无限变大，出错时也有日志可以查。</p>
+                        </article>
+                        <article class="cs-spec-card cs-spotlight-card cs-stagger">
+                            <div class="cs-spec-top">
+                                <span class="cs-spec-k">STORAGE</span>
+                                <span class="cs-spec-metric is-emerald">自动清缓存</span>
+                            </div>
+                            <h4>硬盘自己管理</h4>
+                            <p>可重建的缓存有容量和天数上限，过期自动清；正式成果有总量上限，到了就停止新增，但<strong class="cs-strong">永远不会自动删除</strong>。直接在电脑上删掉影片文件夹，网站也会自动同步。</p>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Part C: Interactive Color-Coded Hover-Trace Architecture Diagram -->
+                <div class="cs-arch-card cs-stagger" role="region" aria-label="可交互系统架构图">
+                    <div class="cs-arch-head">
+                        <h4>技术架构：家里的电脑做<em class="cs-em">重活</em>，浏览器负责<em class="cs-em-emerald">操作</em></h4>
+                        <span class="cs-arch-hint">✦ 悬停任意节点，高亮查看上下游调用链路</span>
+                    </div>
+
+                    <div class="cs-arch-row cs-arch-clients">
+                        <div class="cs-arch-node" data-arch-id="phone" data-arch-links="conn-ts main-svc"><strong>手机浏览器</strong><span>远程轻操作</span></div>
+                        <div class="cs-arch-node" data-arch-id="laptop" data-arch-links="conn-ts main-svc editor-svc"><strong>笔记本浏览器</strong><span>完整操作与剪辑</span></div>
+                        <div class="cs-arch-node is-ext" data-arch-id="youtube" data-arch-links="conn-yt eng-dl"><strong>YouTube</strong><span>直播源与原始字幕</span></div>
+                    </div>
+
+                    <div class="cs-arch-links-grid">
+                        <div class="cs-arch-connector" data-arch-id="conn-ts">
+                            <span class="cs-arch-stem"></span>
+                            <span>↓ Tailscale 私人网络（HTTPS）</span>
+                        </div>
+                        <div class="cs-arch-connector" data-arch-id="conn-yt">
+                            <span class="cs-arch-stem"></span>
+                            <span>↓ 字幕、影片片段</span>
+                        </div>
+                    </div>
+
+                    <div class="cs-arch-host">
+                        <div class="cs-arch-host-head">
+                            <strong>家里的电脑</strong>
+                            <span>主站和剪辑器共用同一套处理引擎和成品文件夹</span>
+                        </div>
+
+                        <div class="cs-arch-row cs-arch-services">
+                            <div class="cs-arch-node is-primary" data-arch-id="main-svc" data-arch-links="phone laptop conn-ts eng-ai eng-audio eng-ff eng-dl storage">
+                                <strong>主站 · FastAPI</strong>
+                                <span>直播、片段、字幕、缩图、导出</span>
+                            </div>
+                            <div class="cs-arch-node" data-arch-id="editor-svc" data-arch-links="laptop conn-ts eng-ff storage">
+                                <strong>剪辑器 · FastAPI</strong>
+                                <span>多轨时间轴、预览、导出</span>
+                            </div>
+                        </div>
+
+                        <div class="cs-arch-row cs-arch-engines">
+                            <div class="cs-arch-node is-engine" data-arch-id="eng-ai" data-arch-links="main-svc storage">
+                                <em>AI</em>
+                                <strong>Claude Code CLI</strong>
+                                <span>字幕、缩图 Skill</span>
+                            </div>
+                            <div class="cs-arch-node is-engine eng-audio" data-arch-id="eng-audio" data-arch-links="main-svc storage">
+                                <em>语音</em>
+                                <strong>faster-whisper</strong>
+                                <span>Silero VAD · UVR</span>
+                            </div>
+                            <div class="cs-arch-node is-engine eng-ff" data-arch-id="eng-ff" data-arch-links="main-svc editor-svc storage">
+                                <em>合成</em>
+                                <strong>FFmpeg</strong>
+                                <span>NVENC 硬件编码</span>
+                            </div>
+                            <div class="cs-arch-node is-engine eng-dl" data-arch-id="eng-dl" data-arch-links="youtube conn-yt main-svc storage">
+                                <em>下载</em>
+                                <strong>yt-dlp</strong>
+                                <span>只读需要的片段</span>
+                            </div>
+                        </div>
+
+                        <div class="cs-arch-storage" data-arch-id="storage" data-arch-links="main-svc editor-svc eng-ai eng-audio eng-ff eng-dl">
+                            SQLite 任务记录 · 成品文件夹：影片、字幕、缩图、剪辑工程
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cs-ledger cs-stagger">
+                    <div class="cs-ledger-head"><span>技术栈明细</span></div>
+                    <div class="cs-ledger-row"><strong>后端</strong><p><code class="cs-code">Python</code>、<code class="cs-code">FastAPI</code>，后台任务队列，<code class="cs-code">SQLite</code> 记录任务和工程</p></div>
+                    <div class="cs-ledger-row"><strong>下载</strong><p><code class="cs-code">yt-dlp</code> 取得影片信息，自己写的读取器只读需要的片段</p></div>
+                    <div class="cs-ledger-row"><strong>语音</strong><p><code class="cs-code">faster-whisper</code> 识别、<code class="cs-code">Silero VAD</code> 侦测说话、<code class="cs-code">UVR</code> 去 BGM</p></div>
+                    <div class="cs-ledger-row"><strong>AI</strong><p>本机 <code class="cs-code">Claude Code CLI</code>，配合两个 <code class="cs-code">Skill</code></p></div>
+                    <div class="cs-ledger-row"><strong>影片处理</strong><p><code class="cs-code">FFmpeg</code>，显卡硬件编码（<code class="cs-code">NVENC</code>）</p></div>
+                    <div class="cs-ledger-row"><strong>前端</strong><p>原生 JavaScript，深色和浅色主题，手机版排版</p></div>
+                    <div class="cs-ledger-row"><strong>远程访问</strong><p><code class="cs-code">Tailscale</code> 私人网络</p></div>
+                </div>
+            </section>
+
+            <!-- ACT 04: AGENT & SKILL + CLEAN SIDE-BY-SIDE COMPARISON -->
+            <section id="act-agent" class="cs-act">
+                <span class="cs-act-rule" aria-hidden="true"></span>
+                <span class="cs-act-kicker">04 · AGENT &amp; SKILL</span>
+                <h2 class="cs-act-title"><span class="cs-title-clip"><span>我想<em class="cs-em-amber">结构和流程</em>，Agent 负责<em class="cs-em">写出来</em></span></span></h2>
+                <p class="cs-act-lead cs-stagger">这个工具的代码几乎都是编程 Agent 写的。我用的是 <code class="cs-code">Claude Code</code>：它能自己读整个项目、改文件、跑测试，再回报做了什么。一开始用的是 <code class="cs-code">Codex</code>，后来那段时间 <code class="cs-code">Codex</code> 的表现明显变差，Plus 用户的额度也被砍了，所以转用 <code class="cs-code">Claude Code</code>。</p>
+
+                <div class="cs-role-panel cs-stagger">
+                    <div class="cs-role-col">
+                        <span class="cs-role-kicker">HUMAN · 判断与设计</span>
+                        <h3>我</h3>
+                        <ul>
+                            <li>想要什么功能、为什么要</li>
+                            <li>整体结构和使用流程</li>
+                            <li>界面先画成设计稿</li>
+                            <li>用真实直播测试、判断好坏</li>
+                        </ul>
+                    </div>
+                    <div class="cs-role-col is-agent">
+                        <span class="cs-role-kicker">CLAUDE CODE · VIBE CODING</span>
+                        <h3>Agent</h3>
+                        <ul>
+                            <li>照确认好的方案写代码</li>
+                            <li>修 bug、加功能</li>
+                            <li>跑项目里的自动测试</li>
+                            <li>回报改了什么、还剩什么</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="cs-cycle-wrap cs-stagger">
+                    <ol class="cs-cycle-grid" aria-label="开发迭代循环">
+                        <li class="cs-cycle-card"><span>01</span><strong>日常使用</strong></li>
+                        <li class="cs-cycle-card"><span>02</span><strong>记下 bug 和想改进的地方</strong></li>
+                        <li class="cs-cycle-card"><span>03</span><strong>找时间交给 Agent 处理</strong></li>
+                        <li class="cs-cycle-card"><span>04</span><strong>测试后继续用</strong></li>
+                    </ol>
+                    <blockquote class="cs-quote">“只要我还在用这个工具，它就会一直更新下去。”</blockquote>
+                </div>
+
+                <!-- Clean Uncropped Side-by-Side Comparison -->
+                <figure class="story-figure cs-mockup-card cs-stagger">
+                    <div class="cs-mockup-head">
+                        <span class="cs-mockup-head-title">设计稿 → 实际界面对比</span>
+                        <span class="cs-mockup-hint">点击任意图片可全屏放大细看</span>
+                    </div>
+
+                    <div class="cs-mockup-grid">
+                        <div class="cs-mockup-pane">
+                            <span class="cs-mockup-badge">MOCKUP · 我先画的设计稿</span>
+                            <img src="../../assets/screenshots/ClipStudio/mockup-subtitles.jpg?v=2" alt="字幕页设计稿" loading="lazy">
+                        </div>
+                        <div class="cs-mockup-pane is-shipped">
+                            <span class="cs-mockup-badge">SHIPPED · Agent 做出来的界面</span>
+                            <img src="../../assets/screenshots/ClipStudio/captions.jpg?v=2" alt="实际的字幕页" loading="lazy">
+                        </div>
+                    </div>
+                    <figcaption class="cs-caption">大的改动先出设计稿，确认结构后才交给 Agent 实现。</figcaption>
+                </figure>
+
+                <!-- Built-in AI & Skills -->
+                <div class="cs-skill-wrap cs-stagger">
+                    <div>
+                        <h3 class="cs-block-subhead">工具里也有一个 Agent，<em class="cs-em">Skill</em> 告诉它怎么做</h3>
+                        <p class="cs-block-lead" style="margin-bottom: 0;">字幕翻译、字幕对话和缩图，都是工具在后台调用本机的 <code class="cs-code">Claude Code</code> 来做，用的是我的订阅账号，<mark class="cs-hl-emerald">不需要另外付 API 费用</mark>。<strong class="cs-strong">Skill 是写给 AI 看的工作手册</strong>：没有它，AI 每次做法都不一样，结果时好时坏；有了它，Agent 每次都先读规范，再用我准备好的工具，照同一套标准完成任务。</p>
+                    </div>
+
+                    <div class="cs-skill-chain" aria-label="Skill 执行链路">
+                        <span class="cs-chain-pill">我的一句话</span>
+                        <span class="cs-chain-sep">→</span>
+                        <span class="cs-chain-pill">Agent</span>
+                        <span class="cs-chain-sep">→</span>
+                        <span class="cs-chain-pill is-key">Skill 规范手册</span>
+                        <span class="cs-chain-sep">→</span>
+                        <span class="cs-chain-pill">我的工具</span>
+                        <span class="cs-chain-sep">→</span>
+                        <span class="cs-chain-pill is-check">✓ 我检查</span>
+                    </div>
+
+                    <div class="cs-skill-grid">
+                        <article class="cs-skill-card cs-spotlight-card">
+                            <span class="cs-spec-k">SKILL 01 · 用在字幕翻译</span>
+                            <h4>字幕规范</h4>
+                            <p>规定翻译风格和字幕格式，人名和常用梗照固定词表翻，没把握的句子标成<mark class="cs-hl-amber">“待确认”</mark>并写明原因。</p>
+                        </article>
+                        <article class="cs-skill-card cs-spotlight-card">
+                            <span class="cs-spec-k">SKILL 02 · 配合 ThumbnailStudio</span>
+                            <h4>缩图规范</h4>
+                            <p>先读字幕找重点、先给两个不同版式的方案、标题字用繁体中文、版式不和最近几支影片重复。</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACT 05: RETROSPECTIVE — FIXES (Emerald) & LIMITS (Amber) -->
+            <section id="act-retro" class="cs-act">
+                <span class="cs-act-rule" aria-hidden="true"></span>
+                <span class="cs-act-kicker is-emerald">05 · FIXES &amp; LIMITS</span>
+                <h2 class="cs-act-title"><span class="cs-title-clip"><span>边用边改出来的，也清楚它的<em class="cs-em-amber">边界</em></span></span></h2>
+                <p class="cs-act-lead cs-stagger">下面是实际使用中碰到、后来解决掉的问题，以及目前不靠改代码就能解决、选择交给人来把关的部分。</p>
+
+                <div class="cs-ledger cs-stagger">
+                    <div class="cs-ledger-head">
+                        <span>遇到的问题与解决</span>
+                        <span class="cs-ledger-pill">✓ 5 项已解决</span>
+                    </div>
+                    <div class="cs-ledger-row">
+                        <strong>字幕出现得比说话早或晚</strong>
+                        <p><span class="cs-solved-mark">✓</span>不再只用 YouTube 字幕的时间，改用语音识别出的<strong class="cs-strong">每个字的时间</strong>来对齐，并侦测每句话真正开口的时刻。</p>
+                    </div>
+                    <div class="cs-ledger-row">
+                        <strong>同一个人名或梗，前后翻得不一样</strong>
+                        <p><span class="cs-solved-mark">✓</span>加入<mark class="cs-hl-emerald">固定词表</mark>，人名和常用梗统一译法。</p>
+                    </div>
+                    <div class="cs-ledger-row">
+                        <strong>硬盘被中间文件占满（<code class="cs-code">5 GB</code> 里有 <code class="cs-code">3 GB</code> 是中间文件）</strong>
+                        <p><span class="cs-solved-mark">✓</span>任务完成后自动回收中间文件，缓存定期清理；<strong class="cs-strong">成品永远不会被自动删除</strong>。</p>
+                    </div>
+                    <div class="cs-ledger-row">
+                        <strong>清理旧资料麻烦，删掉直播还留下一堆相关文件</strong>
+                        <p><span class="cs-solved-mark">✓</span>加入归档和回收站：删除一场直播，会连同它的影片和相关文件一起移进回收站，也能恢复。直接在电脑上删文件，网站也会自动同步。</p>
+                    </div>
+                    <div class="cs-ledger-row">
+                        <strong>旧界面难用，流程分散、按钮文字太长</strong>
+                        <p><span class="cs-solved-mark">✓</span>先出设计稿，再整个重做：一支影片一页、四个步骤、深色和浅色主题、手机版排版。</p>
+                    </div>
+                </div>
+
+                <div class="cs-limits-wrap">
+                    <h3 class="cs-block-subhead cs-stagger">目前做不到的事：有些事，还是<em class="cs-em-amber">人做得比较好</em></h3>
+                    <div class="cs-limits-grid">
+                        <article class="cs-limit-card cs-spotlight-card cs-stagger">
+                            <span class="cs-limit-num">LIMIT 01</span>
+                            <h4>AI 翻译只能做初版</h4>
+                            <p>语气、节奏和梗的处理，AI 还做不到像人一样，所以字幕仍然需要我大量手动修改；对话修改也只适合修正低级错误。不过这不算大问题，机械的部分已经省掉了。</p>
+                        </article>
+                        <article class="cs-limit-card cs-spotlight-card cs-stagger">
+                            <span class="cs-limit-num">LIMIT 02</span>
+                            <h4>自制剪辑器比不上专业软件</h4>
+                            <p>一个人在几个月里做出来的剪辑器，手感、操作体验和特效都比不上现有的专业剪辑软件，所以剪辑我大部分回家用 <code class="cs-code">CapCut</code> 做。</p>
+                        </article>
+                        <article class="cs-limit-card cs-spotlight-card cs-stagger">
+                            <span class="cs-limit-num">LIMIT 03</span>
+                            <h4>AI 剪辑效果不好</h4>
+                            <p>我试过让 AI 自动剪辑，但现在的 AI 还不能完整理解影片和声音：它听不出语气，也看不懂画面，剪辑上的判断远不如人。</p>
+                        </article>
+                        <article class="cs-limit-card cs-spotlight-card cs-stagger">
+                            <span class="cs-limit-num">LIMIT 04</span>
+                            <h4>手机不适合剪辑</h4>
+                            <p>屏幕小、操作不精确，手机只适合截片段、改字幕、挑缩图这类轻的步骤。</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Tee Wei Ning. All rights reserved.</p>
+            <a href="../../index.html" class="jp-link">← Back to Home</a>
+        </div>
+    </footer>
+
+    <script src="../../js/projects-data.js"></script>
+    <script src="../../js/navbar.js"></script>
+    <script src="../../js/project-detail.js"></script>
+    <script src="../../js/clip-studio.js"></script>
+</body>
+</html>

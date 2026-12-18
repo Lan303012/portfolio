@@ -3,26 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Educational Game Development | My Portfolio</title>
+    <title>Village of Mist | Tee Wei Ning</title>
 
+    <meta name="description" content="Portfolio of Tee Wei Ning — games and mobile apps, with screenshots, technical details and playable demos.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Village of Mist | Tee Wei Ning">
+    <meta property="og:description" content="Portfolio of Tee Wei Ning — games and mobile apps, with screenshots, technical details and playable demos.">
+    <meta property="og:url" content="https://lan303012.github.io/portfolio/projects/GameDevelopment/Village-of-Mist.html">
+    <meta property="og:image" content="https://lan303012.github.io/portfolio/assets/screenshots/VillageOfMist/Dialog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var mode = localStorage.getItem("portfolio-mode");
+                if (mode !== "light" && mode !== "dark") {
+                    mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                }
+                document.documentElement.setAttribute("data-mode", mode);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
     <link rel="stylesheet" href="../../css/theme.css">
 </head>
 <body>
 
     <div id="navbar-placeholder"></div>
 
-    <main>
+    <main data-theme="forest">
         <!-- Project Header -->
         <section class="project-detail-header">
             <div class="container">
-                <h1 class="project-detail-title" id="project-detail-title">Educational Game Development</h1>
+                <a href="../../category.html?category=all" class="detail-back-link jp-link">← Back to All Projects</a>
 
-                <p class="project-detail-meta" id="project-detail-meta">
-                    February 2025
-                </p>
+                <div class="detail-hero-card hero-reveal">
+                    <p class="project-detail-meta" id="project-detail-meta">
+                        Feb 2025 · Game Development
+                    </p>
 
-                <div class="tag-list" id="project-detail-tags">
-                    <!-- Tags will be generated from ../../js/projects-data.js -->
+                    <h1 class="project-detail-title" id="project-detail-title">
+                        <span class="reveal-mask">
+                            <span class="reveal-line">Village of Mist</span>
+                        </span>
+                    </h1>
+
+                    <p class="project-detail-tagline" id="project-detail-tagline"></p>
+
+                    <div class="tag-list" id="project-detail-tags">
+                        <!-- Tags generated from ../../js/projects-data.js -->
+                    </div>
+
+                    <div class="detail-hero-actions">
+                        <a href="https://lan303012.github.io/VillageOfMistWeb/" target="_blank" rel="noopener" class="btn btn-primary">Play Online ↗</a>
+                        <span class="detail-hint">Tip: switch to fullscreen for the best experience.</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -31,8 +69,64 @@
         <section class="detail-content">
             <div class="container">
 
+                <!-- Screenshots -->
+                <div class="detail-section screenshots-section reveal-item">
+                    <h2>Screenshots</h2>
+
+                    <div class="screenshot-grid">
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/VillageOfMist/Dialog.png" alt="Dialogue interface screenshot" loading="lazy">
+                            <p class="screenshot-caption">
+                                Dialogue Interface
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/VillageOfMist/Village.png" alt="Village scene screenshot" loading="lazy">
+                            <p class="screenshot-caption">
+                                Village Scene
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/VillageOfMist/PlayerAnimator.png" alt="Player animator screenshot" loading="lazy">
+                            <p class="screenshot-caption">
+                                Player Animator
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/VillageOfMist/InputSystem.png" alt="Input system screenshot" loading="lazy">
+                            <p class="screenshot-caption">
+                                Input System
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/VillageOfMist/AudioMixer.png" alt="Audio mixer screenshot" loading="lazy">
+                            <p class="screenshot-caption">
+                                Audio Mixer
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/VillageOfMist/AudioRandomContainer.png" alt="Audio random container screenshot" loading="lazy">
+                            <p class="screenshot-caption">
+                                Audio Random Container
+                            </p>
+                        </div>
+
+                        <div class="screenshot-card">
+                            <img src="../../assets/screenshots/VillageOfMist/Timeline.png" alt="Timeline screenshot" loading="lazy">
+                            <p class="screenshot-caption">
+                                Timeline Cutscene
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Overview -->
-                <div class="detail-section">
+                <div class="detail-section reveal-item">
                     <h2>Project Overview</h2>
                     <p>
                         This is my final year project at university. The project is a 2D educational game developed using Unity,
@@ -41,7 +135,7 @@
                 </div>
 
                 <!-- Technical Implementation -->
-                <div class="detail-section">
+                <div class="detail-section reveal-item">
                     <h2>Technical Implementation</h2>
                     <p class="section-lead">
                         This project was built in Unity with several core systems for interface control, scene building, player interaction, animation, audio, and story presentation.
@@ -50,7 +144,7 @@
                     <ul class="tech-list">
                         <li>
                             <strong>Unity UI</strong>
-                            <span>I used UI panels, Text, buttons, and other interface elements to build the menu, dialogue, mini-game, and result screens.</span>
+                            <span>I used UI panels, text, buttons and other interface elements to build the menu, dialogue, mini-game, and result screens.</span>
                         </li>
                         <li>
                             <strong>Tilemap</strong>
@@ -70,11 +164,11 @@
                         </li>
                         <li>
                             <strong>Input System</strong>
-                            <span>I used the Input System to set the keyboard controls for player movement and interaction.</span>
+                            <span>I used the Input System to handle keyboard controls for player movement and interaction.</span>
                         </li>
                         <li>
                             <strong>Audio Mixer</strong>
-                            <span>I used Audio Mixer Controller to control the whole game volume. The audio was separated into Master, Sound Effects, and Background Music.</span>
+                            <span>I used an Audio Mixer to control the overall game volume, with separate groups for Master, Sound Effects, and Background Music.</span>
                         </li>
                         <li>
                             <strong>Audio Random Container</strong>
@@ -88,10 +182,10 @@
                 </div>
 
                 <!-- Main Features -->
-                <div class="detail-section">
+                <div class="detail-section reveal-item">
                     <h2>Main Features</h2>
                     <p class="section-lead">
-                        Players learn about air pollution through the story and play four mini-games as the story progresses. Each mini-game has three difficulties: Easy, Normal, and Hard. Players need to complete the mini-games to unlock the following story content.
+                        Players learn about air pollution through the story and play four mini-games as the story progresses. Each mini-game has three difficulties: Easy, Normal, and Hard. Completing each mini-game unlocks the next part of the story.
                     </p>
 
                     <div class="feature-flow">
@@ -121,7 +215,7 @@
                         <div class="mini-game-item">
                             <span class="mini-game-number">02</span>
                             <div>
-                                <h4>Energy-Saving</h4>
+                                <h4>Energy Saving</h4>
                                 <p>Players need to make sure the lights are turned off in houses that are not being used at night. Turning off the light in an occupied house is counted as a mistake.</p>
                             </div>
                         </div>
@@ -142,78 +236,14 @@
                     </div>
                 </div>
 
-                <!-- Screenshots -->
-                <div class="detail-section screenshots-section">
-                    <h2>Screenshots</h2>
-
-                    <div class="screenshot-grid">
-                        <div class="screenshot-card">
-                            <img src="../../assets/screenshots/VillageOfMist/Village.png" alt="Village scene screenshot">
-                            <p class="screenshot-caption">
-                                Screenshot 1: Village Scene.
-                            </p>
-                        </div>
-
-                        <div class="screenshot-card">
-                            <img src="../../assets/screenshots/VillageOfMist/Dialog.png" alt="Dialogue interface screenshot">
-                            <p class="screenshot-caption">
-                                Screenshot 2: Dialogue Interface.
-                            </p>
-                        </div>
-
-                        <div class="screenshot-card">
-                            <img src="../../assets/screenshots/VillageOfMist/PlayerAnimator.png" alt="Player animator screenshot">
-                            <p class="screenshot-caption">
-                                Screenshot 3: Player Animator.
-                            </p>
-                        </div>
-
-                        <div class="screenshot-card">
-                            <img src="../../assets/screenshots/VillageOfMist/InputSystem.png" alt="Input system screenshot">
-                            <p class="screenshot-caption">
-                                Screenshot 4: Input System.
-                            </p>
-                        </div>
-
-                        <div class="screenshot-card">
-                            <img src="../../assets/screenshots/VillageOfMist/AudioMixer.png" alt="Audio mixer screenshot">
-                            <p class="screenshot-caption">
-                                Screenshot 5: Audio Mixer.
-                            </p>
-                        </div>
-
-                        <div class="screenshot-card">
-                            <img src="../../assets/screenshots/VillageOfMist/AudioRandomContainer.png" alt="Audio random container screenshot">
-                            <p class="screenshot-caption">
-                                Screenshot 6: Audio Random Container.
-                            </p>
-                        </div>
-
-                        <div class="screenshot-card">
-                            <img src="../../assets/screenshots/VillageOfMist/Timeline.png" alt="Timeline screenshot">
-                            <p class="screenshot-caption">
-                                Screenshot 7: Example of Timeline.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Links -->
-                <div class="detail-section">
-                    <h2>Project Links</h2>
-
-                    <div class="hero-buttons">
-                        <a href="https://lan303012.github.io/VillageOfMistWeb/" class="btn btn-outline">Play Online (Remember to use fullscreen)</a>
-                        <a href="../../category.html?category=all" class="btn btn-outline">Back to All Projects</a>
-                    </div>
-                </div>
             </div>
         </section>
     </main>
 
     <footer class="footer">
-        <div class="container">
+        <div class="container footer-inner">
             <p>© 2026 Tee Wei Ning. All rights reserved.</p>
+            <a href="../../index.html" class="jp-link">← Back to Home</a>
         </div>
     </footer>
 
