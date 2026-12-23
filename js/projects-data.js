@@ -13,7 +13,7 @@ const projects = [
     {
         id: 3,
         title: "Clip Studio",
-        tagline: "把直播变成带字幕切片的个人工作站，在外面也能用零碎时间做",
+        tagline: "A personal workstation that turns livestreams into subtitled clips, in whatever spare time I have",
         shortTitle: "Clip Studio",
         slug: "clip-studio",
         date: "2026-10",
@@ -23,8 +23,12 @@ const projects = [
         theme: "violet",
         mediaStyle: "landscape",
         tags: ["Python", "FastAPI", "FFmpeg", "faster-whisper", "Claude Code"],
-        image: "assets/screenshots/ClipStudio/videos.jpg?v=2",
-        summary: "实习后只剩零碎时间，我给自己做了这个工具来继续做直播切片。贴上直播网址就能拿到整场字幕、只下载需要的片段、生成字幕初版和缩图，在外面用笔记本或手机也能接着做。",
+        image: "assets/screenshots/ClipStudio/editor.jpg?v=2",
+        summary: "Once my internship started, I only had spare moments left, so I built this tool to keep making livestream clips. Paste a stream's URL to get the full transcript, download only the parts needed, and create draft subtitles and thumbnails. I can carry on from a laptop or phone when I'm away from home.",
+        zh: {
+            tagline: "把直播变成带字幕切片的个人工作站，在外面也能用零碎时间做",
+            summary: "实习后只剩零碎时间，我给自己做了这个工具来继续做直播切片。贴上直播网址就能拿到整场字幕、只下载需要的片段、生成字幕初版和缩图，在外面用笔记本或手机也能接着做。"
+        },
         detailPage: "projects/Tools/Clip-Studio.html",
         updated: "2026-12",
         featured: true
@@ -73,6 +77,23 @@ const projects = [
         featured: true
     }
 ];
+
+/* Language: English by default. "zh" comes from ?lang=zh or the
+   saved choice in localStorage ("portfolio-lang"). Projects with a
+   zh block then show their Chinese text. */
+window.portfolioLang = (function () {
+    var lang = new URLSearchParams(window.location.search).get("lang");
+    if (!lang) {
+        try { lang = localStorage.getItem("portfolio-lang"); } catch (e) {}
+    }
+    return lang === "zh" ? "zh" : "en";
+})();
+
+if (window.portfolioLang === "zh") {
+    projects.forEach(function (project) {
+        if (project.zh) Object.assign(project, project.zh);
+    });
+}
 
 /* =========================================================
    Helper Functions

@@ -1848,3 +1848,109 @@ html[data-mode="dark"] .cs-pill-switch button.is-active {
         transition: none !important;
     }
 }
+
+/* ---------- Thumbnail step: never crop the 16:9 artwork ---------- */
+.cs-thumb-layout {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.cs-thumb-side {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none;
+}
+
+.cs-thumb-main img,
+.cs-thumb-side img {
+    display: block;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+/* ---------- Channel result ---------- */
+.cs-result {
+    margin-top: 32px;
+}
+
+.cs-result figure {
+    margin-top: 20px;
+}
+
+.cs-result-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-hairline);
+}
+
+/* ---------- Small fixes ---------- */
+.cs-cycle-wrap + .cs-mockup-card {
+    margin-top: 32px;
+}
+
+.cs-hint-tap {
+    display: none;
+}
+
+@media (hover: none), (max-width: 960px) {
+    .cs-hint-hover { display: none; }
+    .cs-hint-tap { display: inline; }
+}
+
+@media (max-width: 640px) {
+    .cs-toc-long { display: none; }
+    .cs-toc-links { justify-content: space-between; width: 100%; }
+    .cs-toc-link { padding-left: 5px; padding-right: 5px; font-size: 0.78rem; }
+}
+
+.cs-result .story-figure {
+    margin: 24px 0 0;
+}
+
+.cs-result .story-figure + .story-figure {
+    margin-top: 36px;
+}
+
+.cs-toc-link {
+    display: inline-block;
+    gap: 0;
+}
+
+:where(.cs-v2 img[width][height]) {
+    height: auto;
+}
+
+/* ---------- Thumbnail library (Step 3) ---------- */
+.cs-kb {
+    padding-top: 22px;
+    border-top: 1px solid var(--border-hairline);
+}
+
+.cs-kb h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-bottom: 10px;
+}
+
+.cs-kb p {
+    max-width: 760px;
+    font-size: 0.93rem;
+    line-height: 1.78;
+    color: var(--ink-secondary);
+}
+
+.cs-kb p + p {
+    margin-top: 10px;
+}
+
+.cs-kb .story-figure {
+    margin: 24px 0 0;
+}
+
+.cs-kb .story-figure img {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-hairline);
+}

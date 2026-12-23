@@ -116,6 +116,13 @@
             progressFill.style.transform = "scaleX(" + progress.toFixed(4) + ")";
         }
 
+        // Above the first act (e.g. after jumping back to the top) keep "01" lit.
+        if (acts.length && acts[0].getBoundingClientRect().top > window.innerHeight * 0.4) {
+            document.querySelectorAll(".cs-toc-link").forEach(function (link, i) {
+                link.classList.toggle("is-active", i === 0);
+            });
+        }
+
         if (tocBar) {
             var rect = tocBar.getBoundingClientRect();
             tocBar.classList.toggle("is-stuck", rect.top <= 1 && scrollTop > 40);
@@ -171,6 +178,10 @@
     --------------------------------------------------------- */
     var videoShells = Array.from(document.querySelectorAll(".cs-video-shell"));
 
+    function uiText(key, english) {
+        return window.portfolioText ? window.portfolioText(key, english) : english;
+    }
+
     videoShells.forEach(function (shell) {
         var video = shell.querySelector("video");
         if (!video) return;
@@ -181,13 +192,13 @@
         var toggleBtn = document.createElement("button");
         toggleBtn.type = "button";
         toggleBtn.className = "cs-vid-btn";
-        toggleBtn.textContent = "❚❚ 暂停";
+        toggleBtn.textContent = uiText("js.pause", "❚❚ Pause");
 
         var fsBtn = document.createElement("button");
         fsBtn.type = "button";
         fsBtn.className = "cs-vid-btn";
-        fsBtn.setAttribute("aria-label", "全屏观看视频");
-        fsBtn.textContent = "⤢ 全屏";
+        fsBtn.setAttribute("aria-label", uiText("js.fullscreenLabel", "Watch the video full screen"));
+        fsBtn.textContent = uiText("js.fullscreen", "⤢ Full screen");
 
         hud.appendChild(toggleBtn);
         if (video.requestFullscreen || video.webkitEnterFullscreen) {
@@ -196,7 +207,7 @@
 
         var scrub = document.createElement("div");
         scrub.className = "cs-video-scrub";
-        scrub.setAttribute("aria-label", "点击跳转视频进度");
+        scrub.setAttribute("aria-label", uiText("js.scrub", "Click to jump to a point in the video"));
         scrub.innerHTML = '<div class="cs-video-track"><span class="cs-video-bar"></span></div>';
         var bar = scrub.querySelector(".cs-video-bar");
 
@@ -206,7 +217,7 @@
         function syncPlayState() {
             var paused = video.paused;
             shell.classList.toggle("is-paused", paused);
-            toggleBtn.textContent = paused ? "▶ 继续" : "❚❚ 暂停";
+            toggleBtn.textContent = paused ? uiText("js.play", "▶ Play") : uiText("js.pause", "❚❚ Pause");
         }
 
         function togglePlayback(event) {
