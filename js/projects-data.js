@@ -51,7 +51,7 @@ const projects = [
         detailPage: "projects/GameDevelopment/Village-of-Mist.html",
         updated: "2026-05",
         liveUrl: "https://lan303012.github.io/VillageOfMistWeb/",
-        featured: true
+        featured: false
     },
     {
         id: 2,
@@ -74,7 +74,7 @@ const projects = [
         summary: "Record income and expenses, track progress towards savings goals and review monthly charts. Everything is stored on the device, with English and Chinese support and CSV/JSON export.",
         detailPage: "projects/AppDevelopment/PocketSave.html",
         updated: "2026-05",
-        featured: true
+        featured: false
     }
 ];
 

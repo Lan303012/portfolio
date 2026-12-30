@@ -182,6 +182,9 @@ button {
 .reveal-mask {
     display: block;
     overflow: hidden;
+    /* Room for letters that hang below the line (g, y, p) */
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
 }
 
 .reveal-line {
